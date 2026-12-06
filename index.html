@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>سجل الذكريات وقداسات الأربعين والسنوية</title>
     <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.css" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.css" rel="stylesheet" />
 
     <style>
         :root {
@@ -22,10 +22,9 @@
         }
 
         body {
+            background-color: var(--bg-color);
             margin: 0;
             padding: 0;
-            background-color: var(--bg-color);
-            font-family: 'Cairo', sans-serif;
         }
 
         .memorial-wrapper * {
@@ -41,7 +40,6 @@
             min-height: 100vh;
             padding: 12px;
             line-height: 1.6;
-            border-radius: 16px;
             direction: rtl;
             text-align: right;
             width: 100%;
@@ -436,7 +434,6 @@
             border-color: var(--accent-gold);
         }
 
-        /* رسالة الخصوصية فوق خانة إثبات الوفاة */
         .admin-only-notice {
             background: rgba(212, 175, 55, 0.1);
             border: 1px solid rgba(212, 175, 55, 0.45);
@@ -458,7 +455,6 @@
             flex-shrink: 0;
         }
 
-        /* تنسيق نافذة الخدمة المجانية والتقدمة */
         .free-service-box {
             background: rgba(212, 175, 55, 0.08);
             border: 1px dashed rgba(212, 175, 55, 0.5);
@@ -483,7 +479,6 @@
             padding: 16px;
             text-align: center;
             background: rgba(11, 17, 32, 0.5);
-            cursor: pointer;
             transition: 0.3s;
             position: relative;
         }
@@ -502,6 +497,7 @@
             color: var(--text-muted);
             font-size: 0.9rem;
             margin: 0 !important;
+            width: 100%;
         }
         .upload-label i {
             font-size: 1.8rem;
@@ -531,6 +527,9 @@
             height: 28px;
             cursor: pointer;
             font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
         .recrop-img-btn {
             margin-top: 8px;
@@ -543,16 +542,45 @@
             cursor: pointer;
         }
 
+        /* شبكة معاينة صور الإثبات المتعددة */
+        .proof-thumbs-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 12px;
+        }
+        .proof-thumb-item {
+            position: relative;
+            width: 95px;
+            height: 95px;
+        }
+        .proof-thumb-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 1px solid var(--accent-gold);
+        }
+        .proof-thumb-item .remove-img-btn {
+            width: 22px;
+            height: 22px;
+            font-size: 0.75rem;
+            top: -6px;
+            left: -6px;
+        }
+
+        /* محرر الصور الكامل */
         #cropModal {
             z-index: 10005;
         }
         .crop-container {
             width: 100%;
-            max-height: 360px;
+            max-height: 320px;
             background: #0f172a;
             border-radius: 10px;
             overflow: hidden;
-            margin-bottom: 14px;
+            margin-bottom: 12px;
         }
         .crop-container img {
             display: block;
@@ -561,8 +589,8 @@
         .crop-tools {
             display: flex;
             justify-content: center;
-            gap: 10px;
-            margin-bottom: 14px;
+            gap: 8px;
+            margin-bottom: 12px;
             flex-wrap: wrap;
         }
         .crop-tool-btn {
@@ -570,12 +598,68 @@
             color: var(--accent-gold);
             border: 1px solid var(--border-color);
             border-radius: 8px;
-            padding: 8px 14px;
+            padding: 8px 12px;
             cursor: pointer;
             font-size: 0.9rem;
         }
         .crop-tool-btn:hover {
             border-color: var(--accent-gold);
+        }
+        .editor-sliders {
+            background: rgba(15, 23, 42, 0.7);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 12px;
+            margin-bottom: 12px;
+        }
+        .slider-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+            font-size: 0.85rem;
+            color: #cbd5e1;
+        }
+        .slider-row:last-child { margin-bottom: 0; }
+        .slider-row label {
+            width: 65px;
+            margin: 0;
+            flex-shrink: 0;
+        }
+        .slider-row input[type="range"] {
+            flex: 1;
+            accent-color: var(--accent-gold);
+            cursor: pointer;
+            padding: 0;
+        }
+        .slider-val {
+            width: 38px;
+            text-align: left;
+            color: var(--accent-gold);
+            font-weight: 700;
+            font-size: 0.8rem;
+        }
+        .filter-presets {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
+        .preset-btn {
+            background: #0f172a;
+            color: #e2e8f0;
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 5px 12px;
+            font-size: 0.82rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .preset-btn:hover, .preset-btn.active {
+            border-color: var(--accent-gold);
+            color: var(--accent-gold);
+            background: rgba(212, 175, 55, 0.12);
         }
 
         .submit-btn {
@@ -698,6 +782,17 @@
         .btn-proof { background: #2563eb; }
         .btn-proof:hover { background: #1d4ed8; }
 
+        .admin-gallery-container {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .admin-gallery-container img {
+            width: 100%;
+            border-radius: 12px;
+            border: 1px solid var(--accent-gold);
+        }
+
         .empty-state {
             text-align: center;
             padding: 50px 20px;
@@ -781,16 +876,15 @@
 
     <div class="actions-bar">
         <div class="search-box">
-            <input type="text" id="searchInput" placeholder="ابحث بالاسم، المحافظة، الكنيسة، أو الدولة..." onkeyup="filterMemorials()" />
+            <input id="searchInput" onkeyup="filterMemorials()" placeholder="ابحث بالاسم، المحافظة، الكنيسة، أو الدولة..." type="text" />
             <i class="fa-solid fa-magnifying-glass"></i>
         </div>
-        <!-- يفتح أولاً رسالة الخدمة المجانية والتقدمة الاختيارية -->
         <button class="btn-primary-custom" onclick="openModal('freeServiceModal')">
             <i class="fa-solid fa-plus-circle"></i> إضافة ميعاد ذكرى
         </button>
     </div>
 
-    <div id="memorialGrid" class="memorial-grid">
+    <div class="memorial-grid" id="memorialGrid">
         <div class="empty-state">جاري تحميل المواعيد...</div>
     </div>
 
@@ -798,29 +892,29 @@
         <p class="liturgy-text">
             وهؤلاء وكل أحد يارب الذين ذكرنا أسماءهم والذين لم نذكرهم، الذين في فكر كل واحد منا والذين ليسوا فينا. الذين رقدوا وتنيحوا في الإيمان بالمسيح،
             <span id="liturgyPhrase"></span>
-            <span id="liturgyNames" class="liturgy-names-highlight">(لا يوجد ذكر)</span>
+            <span class="liturgy-names-highlight" id="liturgyNames">(لا يوجد ذكر)</span>
             تَفَضَّل يارب نيّح نفوسهم جميعاً في حضن آبائنا القديسين إبراهيم وإسحق ويعقوب، عُلهم في موضع خضرة على ماء الراحة في فردوس النعيم، الموضع الذي هرب منه الحزن والكآبة والتنهد في نور قديسيك.
             <br />
             أولئك يارب الذين أخذت نفوسهم نيّحهم في فردوس النعيم في كورة الأحياء إلى الأبد، في أورشليم السمائية في ذلك الموضع، ونحن أيضاً الغرباء في هذا المكان احفظنا في إيمانك، وأنعم علينا بسلامك إلى التمام.
         </p>
     </div>
 
-    <div id="adminSection" class="admin-section" style="display: none;">
+    <div class="admin-section" id="adminSection" style="display: none;">
         <div class="admin-header-bar">
             <h2 style="color: var(--accent-gold);"><i class="fa-solid fa-shield-halved"></i> لوحة تحكم الإدارة</h2>
             <button class="btn-reject" onclick="logoutAdmin()"><i class="fa-solid fa-right-from-bracket"></i> إغلاق اللوحة</button>
         </div>
         
-        <h3 style="color: #cbd5e1; margin-bottom: 12px; font-size: 1.05rem;">الطلبات بانتظار الموافقة:</h3>
+        <h3 style="color: #cbd5e1; font-size: 1.05rem; margin-bottom: 12px;">الطلبات بانتظار الموافقة:</h3>
         <div id="pendingList" style="margin-bottom: 30px;"></div>
 
-        <h3 style="color: #cbd5e1; margin-bottom: 12px; font-size: 1.05rem;">المنشورات الحالية:</h3>
+        <h3 style="color: #cbd5e1; font-size: 1.05rem; margin-bottom: 12px;">المنشورات الحالية:</h3>
         <div id="activeAdminList"></div>
     </div>
 </div>
 
-<!-- نافذة توضيح أن الخدمة مجانية والتقدمة اختيارية -->
-<div id="freeServiceModal" class="modal-overlay" onclick="closeOnOverlay(event, 'freeServiceModal')">
+<!--نافذة توضيح أن الخدمة مجانية والتقدمة اختيارية-->
+<div class="modal-overlay" id="freeServiceModal" onclick="closeOnOverlay(event, 'freeServiceModal')">
     <div class="modal-content success-modal-content">
         <div class="success-modal-icon">✝️</div>
         <h3 class="success-modal-title">هذه الخدمة مجانية بالكامل</h3>
@@ -833,20 +927,20 @@
             <span style="color: var(--accent-gold); font-weight: 700;">يمكنك المتابعة وإضافة الذكرى الآن مجاناً وبكل محبة.</span>
         </div>
         <div class="preview-actions" style="margin-top: 10px;">
-            <button type="button" class="btn-secondary-custom" onclick="closeModal('freeServiceModal')">إلغاء</button>
-            <button type="button" class="submit-btn" onclick="proceedToAddForm()">
+            <button class="btn-secondary-custom" onclick="closeModal('freeServiceModal')" type="button">إلغاء</button>
+            <button class="submit-btn" onclick="proceedToAddForm()" type="button">
                 <i class="fa-solid fa-arrow-left"></i> متابعة لإضافة الذكرى
             </button>
         </div>
     </div>
 </div>
 
-<!-- نافذة إضافة ميعاد جديد -->
-<div id="addModal" class="modal-overlay" onclick="closeOnOverlay(event, 'addModal')">
+<!--نافذة إضافة ميعاد جديد-->
+<div class="modal-overlay" id="addModal" onclick="closeOnOverlay(event, 'addModal')">
     <div class="modal-content">
         <div class="modal-header-custom">
             <h3 id="addModalTitle">إضافة موعد قداس أربعين أو ذكرى سنوية</h3>
-            <button class="close-modal" onclick="closeModal('addModal')">&times;</button>
+            <button class="close-modal" onclick="closeModal('addModal')">×</button>
         </div>
 
         <form id="memorialForm" onsubmit="showPreview(event)">
@@ -862,7 +956,7 @@
                     <option value="الأخت الفاضلة">الأخت الفاضلة</option>
                     <option value="custom">-- كتابة صفة مخصصة --</option>
                 </select>
-                <input type="text" id="defCustomTitle" style="display:none; margin-top: 8px;" placeholder="أدخل الصفة هنا" />
+                <input id="defCustomTitle" placeholder="أدخل الصفة هنا" style="display: none; margin-top: 8px;" type="text" />
             </div>
             <div class="form-group">
                 <label>النوع</label>
@@ -873,7 +967,7 @@
             </div>
             <div class="form-group">
                 <label>اسم المنتقل الكريم</label>
-                <input type="text" id="defName" required="required" placeholder="أدخل الاسم" />
+                <input id="defName" placeholder="أدخل الاسم" required="required" type="text" />
             </div>
             <div class="form-group">
                 <label>نوع الذكرى</label>
@@ -905,55 +999,56 @@
                     <option value="أسوان">أسوان</option>
                     <option value="custom">-- محافظة أخرى أو خارج مصر --</option>
                 </select>
-                <input type="text" id="defCustomGov" style="display:none; margin-top: 8px;" placeholder="أدخل اسم المحافظة أو الدولة" />
+                <input id="defCustomGov" placeholder="أدخل اسم المحافظة أو الدولة" style="display: none; margin-top: 8px;" type="text" />
             </div>
             <div class="form-group">
                 <label>اسم الكنيسة</label>
-                <input type="text" id="defChurch" required="required" placeholder="أدخل اسم الكنيسة" />
+                <input id="defChurch" placeholder="أدخل اسم الكنيسة" required="required" type="text" />
             </div>
             <div class="form-group">
                 <label>العنوان بالتفصيل (المركز / الشارع / المنطقة)</label>
-                <input type="text" id="defAddress" required="required" placeholder="أدخل العنوان بالتفصيل" />
+                <input id="defAddress" placeholder="أدخل العنوان بالتفصيل" required="required" type="text" />
             </div>
             <div class="form-group">
                 <label>تاريخ ووقت ميعاد القداس</label>
-                <input type="datetime-local" id="defTime" required="required" />
-                <small style="color: var(--text-muted); font-size: 0.8rem; margin-top: 5px; display: block;">يُحذف الميعاد تلقائياً بعد مرور 3 ساعات من وقت القداس.</small>
+                <input id="defTime" required="required" type="datetime-local" />
+                <small style="color: var(--text-muted); display: block; font-size: 0.8rem; margin-top: 5px;">يُحذف الميعاد تلقائياً بعد مرور 3 ساعات من وقت القداس.</small>
             </div>
             
-            <div style="background: rgba(212, 175, 55, 0.05); border: 1px dashed var(--accent-gold); padding: 14px; border-radius: 10px; margin-bottom: 15px;">
-                <label style="color: var(--accent-gold); font-weight: bold; margin-bottom: 8px; display: block;">تلغرافياً / أسماء المعزين (اختياري)</label>
+            <div style="background: rgba(212, 175, 55, 0.05); border-radius: 10px; border: 1px dashed var(--accent-gold); margin-bottom: 15px; padding: 14px;">
+                <label style="color: var(--accent-gold); display: block; font-weight: bold; margin-bottom: 8px;">تلغرافياً / أسماء المعزين (اختياري)</label>
                 <div class="form-group" style="margin-bottom: 10px;">
-                    <input type="text" id="telegramName1" placeholder="أدخل اسم العائلة أو مقدم الدعوة" />
+                    <input id="telegramName1" placeholder="أدخل اسم العائلة أو مقدم الدعوة" type="text" />
                 </div>
-                <div class="form-group" style="margin-bottom: 0;">
-                    <input type="text" id="telegramName2" placeholder="أدخل اسماً إضافياً (اختياري)" />
+                <div class="form-group" style="margin-bottom: 0px;">
+                    <input id="telegramName2" placeholder="أدخل اسماً إضافياً (اختياري)" type="text" />
                 </div>
             </div>
 
+            <!--صورة المنتقل الكريم-->
             <div class="form-group">
                 <label>صورة المنتقل الكريم (اختياري - من الجهاز)</label>
                 <div class="upload-box">
-                    <label for="defImageFile" class="upload-label">
+                    <label class="upload-label" for="defImageFile">
                         <i class="fa-solid fa-cloud-arrow-up"></i>
                         <span id="uploadLabelText">اضغط هنا لاختيار صورة من جهازك وتعديلها</span>
                     </label>
-                    <input type="file" id="defImageFile" accept="image/*" onchange="handleImageUpload(event)" />
-                    <div id="imagePreviewWrapper" class="image-preview-wrapper">
-                        <img id="imagePreview" src="" alt="معاينة الصورة" />
-                        <button type="button" class="remove-img-btn" onclick="clearUploadedImage()" title="إزالة الصورة">&times;</button>
+                    <input accept="image/*" id="defImageFile" onchange="handleImageUpload(event)" type="file" />
+                    <div class="image-preview-wrapper" id="imagePreviewWrapper">
+                        <img alt="معاينة الصورة" id="imagePreview" src="" />
+                        <button class="remove-img-btn" onclick="clearUploadedImage()" title="إزالة الصورة" type="button">×</button>
                         <div>
-                            <button type="button" class="recrop-img-btn" onclick="openCropModalWithOriginal()">
-                                <i class="fa-solid fa-crop-simple"></i> إعادة قص وتعديل الصورة
+                            <button class="recrop-img-btn" onclick="openCropModalWithOriginal()" type="button">
+                                <i class="fa-solid fa-sliders"></i> إعادة قص وتعديل الصورة
                             </button>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <!-- قسم إثبات حالة الوفاة (للأدمن فقط) -->
+            <!--قسم إثبات حالة الوفاة (يدعم عدة صور - للأدمن فقط)-->
             <div class="form-group">
-                <label>إثبات حالة الوفاة (شهادة الوفاة أو صورة بوست/نعى) <span style="color: var(--danger);">*</span></label>
+                <label>إثبات حالة الوفاة (شهادة الوفاة أو صور بوست/نعى - يمكنك إضافة حتى 5 صور) <span style="color: var(--danger);">*</span></label>
                 <div class="admin-only-notice">
                     <i class="fa-solid fa-lock"></i>
                     <div>
@@ -961,15 +1056,12 @@
                     </div>
                 </div>
                 <div class="upload-box">
-                    <label for="defProofFile" class="upload-label">
+                    <label class="upload-label" for="defProofFile">
                         <i class="fa-solid fa-file-shield"></i>
-                        <span id="proofLabelText">اضغط هنا لرفع شهادة الوفاة أو صورة بوست الإثبات</span>
+                        <span id="proofLabelText">اضغط هنا لرفع صورة أو أكثر كإثبات (شهادة وفاة / بوست نعي)</span>
                     </label>
-                    <input type="file" id="defProofFile" accept="image/*" onchange="handleProofUpload(event)" />
-                    <div id="proofPreviewWrapper" class="image-preview-wrapper">
-                        <img id="proofPreview" src="" alt="معاينة الإثبات" />
-                        <button type="button" class="remove-img-btn" onclick="clearProofImage()" title="إزالة الإثبات">&times;</button>
-                    </div>
+                    <input accept="image/*" id="defProofFile" multiple onchange="handleProofUpload(event)" type="file" />
+                    <div class="proof-thumbs-grid" id="proofThumbsGrid"></div>
                 </div>
             </div>
 
@@ -983,21 +1075,21 @@
                     <option value="لِيُعْطِ الرَّبُّ نِيَاحًا لِنَفْسِهِ فِي فِرْدَوْسِ النَّعِيمِ، فِي أَحْضَانِ آبَائِنَا الْقِدِّيسِينَ إِبْرَاهِيمَ وَإِسْحَقَ وَيَعْقُوبَ.">نياحاً لنفسه في فردوس النعيم في أحضان آبائنا القديسين</option>
                     <option value="custom">-- كتابة آية أو تعزية مخصصة --</option>
                 </select>
-                <textarea id="defCustomCondolence" rows="3" style="display:none;" placeholder="اكتب آية أو تعزية مسيحية من اختيارك..."></textarea>
+                <textarea id="defCustomCondolence" placeholder="اكتب آية أو تعزية مسيحية من اختيارك..." rows="3" style="display: none;"></textarea>
             </div>
-            <button type="submit" class="submit-btn"><i class="fa-solid fa-eye"></i> معاينة قبل النشر</button>
+            <button class="submit-btn" type="submit"><i class="fa-solid fa-eye"></i> معاينة قبل النشر</button>
         </form>
 
         <div id="previewContainer" style="display: none;">
             <div class="preview-notice">
-                هكذا ستظهر بطاقة الذكرى للجميع بعد موافقة الإدارة (صورة الإثبات مخفية وتظهر للأدمن فقط):
+                هكذا ستظهر بطاقة الذكرى للجميع بعد موافقة الإدارة (صور الإثبات مخفية وتظهر للأدمن فقط):
             </div>
             <div id="previewCardWrapper"></div>
             <div class="preview-actions">
-                <button type="button" class="btn-secondary-custom" onclick="backToForm()">
+                <button class="btn-secondary-custom" onclick="backToForm()" type="button">
                     <i class="fa-solid fa-pen"></i> تعديل البيانات
                 </button>
-                <button type="button" class="submit-btn" id="confirmSubmitBtn" onclick="confirmSubmitMemorial()">
+                <button class="submit-btn" id="confirmSubmitBtn" onclick="confirmSubmitMemorial()" type="button">
                     <i class="fa-solid fa-paper-plane"></i> تأكيد وإرسال للمراجعة
                 </button>
             </div>
@@ -1005,8 +1097,8 @@
     </div>
 </div>
 
-<!-- نافذة رسالة التأكيد بعد إرسال الطلب -->
-<div id="successModal" class="modal-overlay">
+<!--نافذة رسالة التأكيد بعد إرسال الطلب-->
+<div class="modal-overlay" id="successModal">
     <div class="modal-content success-modal-content">
         <div class="success-modal-icon">🕊️</div>
         <h3 class="success-modal-title">تعيش وتفتكر.. مع المسيح ذاك أفضل جداً</h3>
@@ -1016,70 +1108,93 @@
             يرجى عدم عمل أكثر من طلب واحد؛ قم بتقديمه مرة واحدة فقط، وعند عمل الطلب أكثر من مرة يتم الرفض تلقائياً.
             <span class="success-modal-brand">(شكراً لاستخدامكم الخدمة المقدمة من تطبيق Orthodox The Way)</span>
         </div>
-        <button type="button" class="submit-btn" onclick="closeModal('successModal')">حسناً موافق</button>
+        <button class="submit-btn" onclick="closeModal('successModal')" type="button">حسناً موافق</button>
     </div>
 </div>
 
-<!-- نافذة تكبير الصورة أو الإثبات للأدمن -->
-<div id="adminImgModal" class="modal-overlay" onclick="closeOnOverlay(event, 'adminImgModal')">
-    <div class="modal-content" style="max-width: 520px; text-align: center;">
+<!--نافذة تكبير الصورة أو صور الإثبات للأدمن-->
+<div class="modal-overlay" id="adminImgModal" onclick="closeOnOverlay(event, 'adminImgModal')">
+    <div class="modal-content" style="max-width: 540px; text-align: center;">
         <div class="modal-header-custom">
             <h3 id="adminImgModalTitle">معاينة الصورة</h3>
-            <button class="close-modal" onclick="closeModal('adminImgModal')">&times;</button>
+            <button class="close-modal" onclick="closeModal('adminImgModal')">×</button>
         </div>
-        <img id="adminFullImg" src="" alt="معاينة" style="width: 100%; border-radius: 12px; border: 1px solid var(--accent-gold);" />
+        <div class="admin-gallery-container" id="adminGalleryContainer"></div>
     </div>
 </div>
 
-<!-- نافذة قص وتعديل الصورة (مربع 1:1) -->
-<div id="cropModal" class="modal-overlay">
-    <div class="modal-content" style="max-width: 520px;">
+<!--نافذة تعديل وقص الصورة الكاملة-->
+<div class="modal-overlay" id="cropModal">
+    <div class="modal-content" style="max-width: 540px;">
         <div class="modal-header-custom">
-            <h3><i class="fa-solid fa-crop-simple"></i> ضبط وقص الصورة (مربع)</h3>
-            <button class="close-modal" onclick="cancelCrop()">&times;</button>
+            <h3><i class="fa-solid fa-sliders"></i> تعديل وقص الصورة</h3>
+            <button class="close-modal" onclick="cancelCrop()">×</button>
         </div>
-        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 12px; text-align: center;">
-            حرّك الصورة أو كبّرها لتحديد الوجه المطلوب داخل الإطار المربع
-        </p>
-        <div class="crop-container">
-            <img id="cropTargetImage" src="" alt="صورة للقص" />
+
+        <div class="crop-container" id="cropContainerBox">
+            <img alt="صورة للتعديل" id="cropTargetImage" src="" />
         </div>
+
         <div class="crop-tools">
-            <button type="button" class="crop-tool-btn" onclick="cropperZoom(0.15)">
-                <i class="fa-solid fa-magnifying-glass-plus"></i> تكبير
-            </button>
-            <button type="button" class="crop-tool-btn" onclick="cropperZoom(-0.15)">
-                <i class="fa-solid fa-magnifying-glass-minus"></i> تصغير
-            </button>
-            <button type="button" class="crop-tool-btn" onclick="cropperRotate(90)">
-                <i class="fa-solid fa-rotate-right"></i> تدوير
-            </button>
+            <button class="crop-tool-btn" onclick="cropperZoom(0.15)" title="تكبير" type="button"><i class="fa-solid fa-magnifying-glass-plus"></i></button>
+            <button class="crop-tool-btn" onclick="cropperZoom(-0.15)" title="تصغير" type="button"><i class="fa-solid fa-magnifying-glass-minus"></i></button>
+            <button class="crop-tool-btn" onclick="cropperRotate(-90)" title="تدوير يسار" type="button"><i class="fa-solid fa-rotate-left"></i></button>
+            <button class="crop-tool-btn" onclick="cropperRotate(90)" title="تدوير يمين" type="button"><i class="fa-solid fa-rotate-right"></i></button>
+            <button class="crop-tool-btn" onclick="cropperFlip('x')" title="قلب أفقي" type="button"><i class="fa-solid fa-left-right"></i></button>
+            <button class="crop-tool-btn" onclick="cropperFlip('y')" title="قلب رأسي" type="button"><i class="fa-solid fa-up-down"></i></button>
+            <button class="crop-tool-btn" onclick="resetImageEdits()" title="إعادة ضبط" type="button"><i class="fa-solid fa-arrows-rotate"></i></button>
         </div>
+
+        <div class="filter-presets">
+            <button class="preset-btn active" onclick="applyPreset('normal', this)" type="button">أصلي</button>
+            <button class="preset-btn" onclick="applyPreset('bw', this)" type="button">أبيض وأسود</button>
+            <button class="preset-btn" onclick="applyPreset('warm', this)" type="button">دافئ كلاسيكي</button>
+            <button class="preset-btn" onclick="applyPreset('vivid', this)" type="button">إضاءة محسّنة</button>
+        </div>
+
+        <div class="editor-sliders">
+            <div class="slider-row">
+                <label>السطوع</label>
+                <input id="editBrightness" max="160" min="50" oninput="updateLiveFilters()" type="range" value="100" />
+                <span class="slider-val" id="valBrightness">100%</span>
+            </div>
+            <div class="slider-row">
+                <label>التباين</label>
+                <input id="editContrast" max="160" min="50" oninput="updateLiveFilters()" type="range" value="100" />
+                <span class="slider-val" id="valContrast">100%</span>
+            </div>
+            <div class="slider-row">
+                <label>التشبع</label>
+                <input id="editSaturate" max="200" min="0" oninput="updateLiveFilters()" type="range" value="100" />
+                <span class="slider-val" id="valSaturate">100%</span>
+            </div>
+        </div>
+
         <div class="preview-actions" style="margin-top: 8px;">
-            <button type="button" class="btn-secondary-custom" onclick="cancelCrop()">إلغاء</button>
-            <button type="button" class="submit-btn" onclick="applyCrop()">
-                <i class="fa-solid fa-check"></i> اعتماد القص
+            <button class="btn-secondary-custom" onclick="cancelCrop()" type="button">إلغاء</button>
+            <button class="submit-btn" onclick="applyCrop()" type="button">
+                <i class="fa-solid fa-check"></i> اعتماد وحفظ التعديل
             </button>
         </div>
     </div>
 </div>
 
-<!-- نافذة تسجيل دخول الأدمن -->
-<div id="adminModal" class="modal-overlay" onclick="closeOnOverlay(event, 'adminModal')">
+<!--نافذة تسجيل دخول الأدمن-->
+<div class="modal-overlay" id="adminModal" onclick="closeOnOverlay(event, 'adminModal')">
     <div class="modal-content" style="max-width: 400px;">
         <div class="modal-header-custom">
             <h3>تسجيل الدخول للإدارة</h3>
-            <button class="close-modal" onclick="closeModal('adminModal')">&times;</button>
+            <button class="close-modal" onclick="closeModal('adminModal')">×</button>
         </div>
         <div class="form-group">
             <label>كلمة مرور الأدمن</label>
-            <input type="password" id="adminPasswordInput" placeholder="أدخل كلمة المرور" onkeypress="if(event.key==='Enter') verifyAdmin()" />
+            <input id="adminPasswordInput" onkeypress="if(event.key==='Enter') verifyAdmin()" placeholder="أدخل كلمة المرور" type="password" />
         </div>
         <button class="submit-btn" onclick="verifyAdmin()">دخول</button>
     </div>
 </div>
 
-<div id="toast" class="toast"></div>
+<div class="toast" id="toast"></div>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.js"></script>
@@ -1087,12 +1202,18 @@
 <script>
     const FIREBASE_DB_URL = "https://memor-f7bd2-default-rtdb.firebaseio.com"; 
     const ADMIN_PASS = "015015"; 
+    const MAX_PROOF_IMAGES = 5;
+
     let uploadedImageBase64 = "";
-    let uploadedProofBase64 = "";
+    let uploadedProofImages = [];
     let originalImageDataUrl = "";
     let cropperInstance = null;
     let pendingPreviewRecord = null;
     let cachedData = {};
+
+    let flipScaleX = 1;
+    let flipScaleY = 1;
+    let extraSepia = 0;
 
     function showToast(msg) {
         const toast = document.getElementById('toast');
@@ -1127,15 +1248,31 @@
         if (e.target.id === modalId) closeModal(modalId);
     }
 
-    function openAdminImagePreview(src, titleText = "معاينة صورة المنتقل") {
+    function openAdminImagesPreview(imagesArray, titleText = "معاينة الصورة") {
         document.getElementById('adminImgModalTitle').textContent = titleText;
-        document.getElementById('adminFullImg').src = src;
+        const container = document.getElementById('adminGalleryContainer');
+        container.innerHTML = '';
+        imagesArray.forEach((src, idx) => {
+            const img = document.createElement('img');
+            img.src = src;
+            img.alt = `${titleText} ${idx + 1}`;
+            container.appendChild(img);
+        });
         openModal('adminImgModal');
     }
 
     function viewProofByKey(key) {
-        if (cachedData[key] && cachedData[key].proofImage) {
-            openAdminImagePreview(cachedData[key].proofImage, "إثبات حالة الوفاة (للأدمن فقط)");
+        const item = cachedData[key];
+        if (!item) return;
+        let proofs = [];
+        if (Array.isArray(item.proofImages) && item.proofImages.length > 0) {
+            proofs = item.proofImages;
+        } else if (item.proofImage) {
+            proofs = [item.proofImage];
+        }
+
+        if (proofs.length > 0) {
+            openAdminImagesPreview(proofs, `إثبات حالة الوفاة (${proofs.length} صورة - للأدمن فقط)`);
         } else {
             showToast("لا يوجد إثبات مرفق لهذا الطلب.");
         }
@@ -1182,46 +1319,88 @@
     }
 
     function handleProofUpload(event) {
-        const file = event.target.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = function(e) {
-            const img = new Image();
-            img.onload = function() {
-                const maxDim = 900;
-                let w = img.width;
-                let h = img.height;
-                if (w > maxDim || h > maxDim) {
-                    if (w > h) {
-                        h = Math.round((h * maxDim) / w);
-                        w = maxDim;
-                    } else {
-                        w = Math.round((w * maxDim) / h);
-                        h = maxDim;
-                    }
-                }
-                const canvas = document.createElement('canvas');
-                canvas.width = w;
-                canvas.height = h;
-                const ctx = canvas.getContext('2d');
-                ctx.drawImage(img, 0, 0, w, h);
-                uploadedProofBase64 = canvas.toDataURL('image/jpeg', 0.75);
+        const files = Array.from(event.target.files || []);
+        if (files.length === 0) return;
 
-                document.getElementById('proofPreview').src = uploadedProofBase64;
-                document.getElementById('proofPreviewWrapper').style.display = 'block';
-                document.getElementById('proofLabelText').textContent = "تم إرفاق الإثبات بنجاح (اضغط لتغيير الصورة)";
+        const remainingSlots = MAX_PROOF_IMAGES - uploadedProofImages.length;
+        if (remainingSlots <= 0) {
+            showToast(`الحد الأقصى لصور الإثبات هو ${MAX_PROOF_IMAGES} صور.`);
+            event.target.value = "";
+            return;
+        }
+
+        const filesToProcess = files.slice(0, remainingSlots);
+        if (files.length > remainingSlots) {
+            showToast(`تمت إضافة ${remainingSlots} صورة فقط (الحد الأقصى ${MAX_PROOF_IMAGES} صور).`);
+        }
+
+        filesToProcess.forEach(file => {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    const maxDim = 900;
+                    let w = img.width;
+                    let h = img.height;
+                    if (w > maxDim || h > maxDim) {
+                        if (w > h) {
+                            h = Math.round((h * maxDim) / w);
+                            w = maxDim;
+                        } else {
+                            w = Math.round((w * maxDim) / h);
+                            h = maxDim;
+                        }
+                    }
+                    const canvas = document.createElement('canvas');
+                    canvas.width = w;
+                    canvas.height = h;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, w, h);
+                    const compressed = canvas.toDataURL('image/jpeg', 0.72);
+                    uploadedProofImages.push(compressed);
+                    renderProofPreviews();
+                };
+                img.src = e.target.result;
             };
-            img.src = e.target.result;
-        };
-        reader.readAsDataURL(file);
+            reader.readAsDataURL(file);
+        });
+
+        event.target.value = "";
     }
 
-    function clearProofImage() {
-        uploadedProofBase64 = "";
+    function renderProofPreviews() {
+        const grid = document.getElementById('proofThumbsGrid');
+        const labelText = document.getElementById('proofLabelText');
+        grid.innerHTML = '';
+
+        uploadedProofImages.forEach((src, index) => {
+            const div = document.createElement('div');
+            div.className = 'proof-thumb-item';
+            div.innerHTML = `
+                <img src="${src}" alt="إثبات ${index + 1}" />
+                <button class="remove-img-btn" onclick="removeProofImage(${index})" title="حذف الصورة" type="button">×</button>
+            `;
+            grid.appendChild(div);
+        });
+
+        if (uploadedProofImages.length === 0) {
+            labelText.textContent = "اضغط هنا لرفع صورة أو أكثر كإثبات (شهادة وفاة / بوست نعي)";
+        } else if (uploadedProofImages.length < MAX_PROOF_IMAGES) {
+            labelText.textContent = `تم إرفاق ${uploadedProofImages.length} صورة (اضغط لإضافة صور أخرى)`;
+        } else {
+            labelText.textContent = `تم إرفاق الحد الأقصى (${MAX_PROOF_IMAGES} صور)`;
+        }
+    }
+
+    function removeProofImage(index) {
+        uploadedProofImages.splice(index, 1);
+        renderProofPreviews();
+    }
+
+    function clearProofImages() {
+        uploadedProofImages = [];
         document.getElementById('defProofFile').value = "";
-        document.getElementById('proofPreview').src = "";
-        document.getElementById('proofPreviewWrapper').style.display = 'none';
-        document.getElementById('proofLabelText').textContent = "اضغط هنا لرفع شهادة الوفاة أو صورة بوست الإثبات";
+        renderProofPreviews();
     }
 
     function openCropModalWithOriginal() {
@@ -1238,6 +1417,8 @@
             cropperInstance = null;
         }
 
+        resetFilterControls();
+
         cropImg.onload = function() {
             cropperInstance = new Cropper(cropImg, {
                 aspectRatio: 1,
@@ -1251,6 +1432,9 @@
                 cropBoxMovable: true,
                 cropBoxResizable: true,
                 toggleDragModeOnDblclick: false,
+                ready: function() {
+                    updateLiveFilters();
+                }
             });
         };
     }
@@ -1258,19 +1442,107 @@
     function cropperZoom(ratio) { if (cropperInstance) cropperInstance.zoom(ratio); }
     function cropperRotate(deg) { if (cropperInstance) cropperInstance.rotate(deg); }
 
+    function cropperFlip(axis) {
+        if (!cropperInstance) return;
+        if (axis === 'x') {
+            flipScaleX = flipScaleX * -1;
+            cropperInstance.scaleX(flipScaleX);
+        } else {
+            flipScaleY = flipScaleY * -1;
+            cropperInstance.scaleY(flipScaleY);
+        }
+    }
+
+    function getCurrentFilterString() {
+        const b = document.getElementById('editBrightness').value;
+        const c = document.getElementById('editContrast').value;
+        const s = document.getElementById('editSaturate').value;
+        return `brightness(${b}%) contrast(${c}%) saturate(${s}%) sepia(${extraSepia}%)`;
+    }
+
+    function updateLiveFilters() {
+        const b = document.getElementById('editBrightness').value;
+        const c = document.getElementById('editContrast').value;
+        const s = document.getElementById('editSaturate').value;
+
+        document.getElementById('valBrightness').textContent = b + '%';
+        document.getElementById('valContrast').textContent = c + '%';
+        document.getElementById('valSaturate').textContent = s + '%';
+
+        const filterStr = getCurrentFilterString();
+        const container = document.getElementById('cropContainerBox');
+        container.querySelectorAll('img').forEach(img => {
+            img.style.filter = filterStr;
+        });
+    }
+
+    function applyPreset(preset, btnEl) {
+        document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+        if (btnEl) btnEl.classList.add('active');
+
+        if (preset === 'normal') {
+            document.getElementById('editBrightness').value = 100;
+            document.getElementById('editContrast').value = 100;
+            document.getElementById('editSaturate').value = 100;
+            extraSepia = 0;
+        } else if (preset === 'bw') {
+            document.getElementById('editBrightness').value = 105;
+            document.getElementById('editContrast').value = 115;
+            document.getElementById('editSaturate').value = 0;
+            extraSepia = 0;
+        } else if (preset === 'warm') {
+            document.getElementById('editBrightness').value = 105;
+            document.getElementById('editContrast').value = 105;
+            document.getElementById('editSaturate').value = 90;
+            extraSepia = 35;
+        } else if (preset === 'vivid') {
+            document.getElementById('editBrightness').value = 108;
+            document.getElementById('editContrast').value = 112;
+            document.getElementById('editSaturate').value = 125;
+            extraSepia = 0;
+        }
+        updateLiveFilters();
+    }
+
+    function resetFilterControls() {
+        flipScaleX = 1;
+        flipScaleY = 1;
+        extraSepia = 0;
+        document.getElementById('editBrightness').value = 100;
+        document.getElementById('editContrast').value = 100;
+        document.getElementById('editSaturate').value = 100;
+        document.querySelectorAll('.preset-btn').forEach((b, i) => {
+            b.classList.toggle('active', i === 0);
+        });
+        updateLiveFilters();
+    }
+
+    function resetImageEdits() {
+        if (cropperInstance) cropperInstance.reset();
+        resetFilterControls();
+    }
+
     function applyCrop() {
         if (!cropperInstance) return;
-        const canvas = cropperInstance.getCroppedCanvas({
+        const croppedCanvas = cropperInstance.getCroppedCanvas({
             width: 500,
             height: 500,
             imageSmoothingEnabled: true,
             imageSmoothingQuality: 'high'
         });
-        uploadedImageBase64 = canvas.toDataURL('image/jpeg', 0.8);
+
+        const finalCanvas = document.createElement('canvas');
+        finalCanvas.width = 500;
+        finalCanvas.height = 500;
+        const ctx = finalCanvas.getContext('2d');
+        ctx.filter = getCurrentFilterString();
+        ctx.drawImage(croppedCanvas, 0, 0, 500, 500);
+
+        uploadedImageBase64 = finalCanvas.toDataURL('image/jpeg', 0.82);
 
         document.getElementById('imagePreview').src = uploadedImageBase64;
         document.getElementById('imagePreviewWrapper').style.display = 'block';
-        document.getElementById('uploadLabelText').textContent = "تم قص الصورة بنجاح (اضغط لاختيار صورة أخرى)";
+        document.getElementById('uploadLabelText').textContent = "تم تعديل وقص الصورة بنجاح (اضغط لاختيار صورة أخرى)";
         closeCropModal();
     }
 
@@ -1384,8 +1656,8 @@
     function showPreview(e) {
         e.preventDefault();
 
-        if (!uploadedProofBase64) {
-            showToast("يرجى إرفاق إثبات حالة الوفاة (شهادة الوفاة أو صورة بوست) أول.");
+        if (uploadedProofImages.length === 0) {
+            showToast("يرجى إرفاق صورة واحدة على الأقل لإثبات حالة الوفاة.");
             return;
         }
 
@@ -1412,7 +1684,7 @@
             address: document.getElementById('defAddress').value.trim(),
             time: document.getElementById('defTime').value,
             image: uploadedImageBase64,
-            proofImage: uploadedProofBase64,
+            proofImages: [...uploadedProofImages],
             condolence: condolenceVal,
             telegram1: document.getElementById('telegramName1').value.trim(),
             telegram2: document.getElementById('telegramName2').value.trim(),
@@ -1448,7 +1720,7 @@
         pendingPreviewRecord = null;
         document.getElementById('memorialForm').reset();
         clearUploadedImage();
-        clearProofImage();
+        clearProofImages();
         document.getElementById('defCustomTitle').style.display = 'none';
         document.getElementById('defCustomGov').style.display = 'none';
         document.getElementById('defCustomCondolence').style.display = 'none';
@@ -1474,7 +1746,7 @@
 
         const keys = Object.keys(data);
         if (keys.length === 0) {
-            grid.innerHTML = '<div class="empty-state">لا توجد مواعيد قداسات أو ذكريات مسجلة حالياً.</div>';
+            grid.innerHTML = '<div class="empty-state">لا توجد مواعيد قداسات أو ذكريات مسجلة حاليا.</div>';
             pendingList.innerHTML = '<p style="color: var(--text-muted);">لا توجد طلبات معلقة للمراجعة.</p>';
             activeAdminList.innerHTML = '<p style="color: var(--text-muted);">لا توجد منشورات حالية.</p>';
             liturgyPhraseEl.textContent = '';
@@ -1504,8 +1776,9 @@
             });
 
             const namesCombined = [item.telegram1, item.telegram2].filter(Boolean).join(' و ');
-            const proofBtnHTML = item.proofImage
-                ? `<button class="btn-proof" onclick="viewProofByKey('${key}')"><i class="fa-solid fa-file-shield"></i> عرض الإثبات</button>`
+            const proofCount = Array.isArray(item.proofImages) ? item.proofImages.length : (item.proofImage ? 1 : 0);
+            const proofBtnHTML = proofCount > 0
+                ? `<button class="btn-proof" onclick="viewProofByKey('${key}')"><i class="fa-solid fa-file-shield"></i> عرض الإثبات (${proofCount})</button>`
                 : '';
 
             if (item.status === 'approved') {
@@ -1519,7 +1792,7 @@
                 grid.appendChild(card);
 
                 hasActiveAdmin = true;
-                const adminThumbHTML = item.image ? `<img src="${item.image}" class="admin-thumb" alt="صورة" onclick="openAdminImagePreview(this.src, 'معاينة صورة المنتقل')" title="اضغط للتكبير" />` : '';
+                const adminThumbHTML = item.image ? `<img src="${item.image}" class="admin-thumb" alt="صورة" onclick="openAdminImagesPreview([this.src], 'معاينة صورة المنتقل')" title="اضغط للتكبير" />` : '';
                 const adminDiv = document.createElement('div');
                 adminDiv.className = 'approved-admin-card';
                 adminDiv.innerHTML = `
@@ -1540,7 +1813,7 @@
 
             if (item.status === 'pending') {
                 hasPending = true;
-                const pendingThumbHTML = item.image ? `<img src="${item.image}" class="admin-thumb" alt="صورة" onclick="openAdminImagePreview(this.src, 'معاينة صورة المنتقل')" title="اضغط لتكبير الصورة" />` : '';
+                const pendingThumbHTML = item.image ? `<img src="${item.image}" class="admin-thumb" alt="صورة" onclick="openAdminImagesPreview([this.src], 'معاينة صورة المنتقل')" title="اضغط لتكبير الصورة" />` : '';
                 const div = document.createElement('div');
                 div.className = 'pending-card';
                 div.innerHTML = `
@@ -1617,6 +1890,5 @@
 
     window.addEventListener('load', loadData);
 </script>
-
 </body>
 </html>
