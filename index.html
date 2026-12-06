@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>سجل الذكريات وقداسات الأربعين والسنوية</title>
     <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
@@ -21,14 +21,10 @@
             --success: #22c55e;
         }
 
-        html, body {
+        body {
             margin: 0;
             padding: 0;
             background-color: var(--bg-color);
-            color: var(--text-main);
-            min-height: 100vh;
-            font-family: 'Cairo', sans-serif;
-            overflow-x: hidden;
         }
 
         .memorial-wrapper * {
@@ -751,10 +747,12 @@
 
     <div class="liturgy-footer-box">
         <p class="liturgy-text">
-            وهؤلاء وكل أحد يارب الذين ذكرنا أسماءهم والذين لم نذكرهم، الذين في فكر كل واحد منا والذين نسوا فينا، الذين رقدوا وتنيحوا في الإيمان بالمسيح، 
-            <span id="liturgyPhrase">اذكر يا رب عبادك</span>
-            <span id="liturgyNames" class="liturgy-names-highlight"></span>
-            أولئك يارب الذين أَخَذْتَ نفوسهم نيحهم في فردوس النعيم، في كورة الأحياء إلى الأبد، في أورشليم السمائية في ذلك الموضع، ونحن أيضاً الغرباء في هذا المكان إحفظنا في إيمانك وأنعم علينا بسلامك إلى التمام.
+            وهؤلاء وكل أحد يارب الذين ذكرنا أسماءهم والذين لم نذكرهم، الذين في فكر كل واحد منا والذين ليسوا فينا. الذين رقدوا وتنيحوا في الإيمان بالمسيح،
+            <span id="liturgyPhrase"></span>
+            <span id="liturgyNames" class="liturgy-names-highlight">(لا يوجد ذكر)</span>
+            تَفَضَّل يارب نيّح نفوسهم جميعاً في حضن آبائنا القديسين إبراهيم وإسحق ويعقوب، عُلهم في موضع خضرة على ماء الراحة في فردوس النعيم، الموضع الذي هرب منه الحزن والكآبة والتنهد في نور قديسيك.
+            <br />
+            أولئك يارب الذين أخذت نفوسهم نيّحهم في فردوس النعيم في كورة الأحياء إلى الأبد، في أورشليم السمائية في ذلك الموضع، ونحن أيضاً الغرباء في هذا المكان احفظنا في إيمانك، وأنعم علينا بسلامك إلى التمام.
         </p>
     </div>
 
@@ -1319,8 +1317,8 @@
             grid.innerHTML = '<div class="empty-state">لا توجد مواعيد قداسات أو ذكريات مسجلة حالياً.</div>';
             pendingList.innerHTML = '<p style="color: var(--text-muted);">لا توجد طلبات معلقة للمراجعة.</p>';
             activeAdminList.innerHTML = '<p style="color: var(--text-muted);">لا توجد منشورات حالية.</p>';
-            liturgyPhraseEl.textContent = 'اذكر يا رب عبادك';
-            liturgyNamesEl.textContent = 'المنتقلين،';
+            liturgyPhraseEl.textContent = '';
+            liturgyNamesEl.textContent = '(لا يوجد ذكر)';
             return;
         }
 
@@ -1406,8 +1404,8 @@
             liturgyPhraseEl.textContent = 'اذكر يا رب عبادك';
             liturgyNamesEl.textContent = `(${approvedItems.map(i => i.name.trim()).join(' ، ')})`;
         } else {
-            liturgyPhraseEl.textContent = 'اذكر يا رب عبادك';
-            liturgyNamesEl.textContent = 'المنتقلين،';
+            liturgyPhraseEl.textContent = '';
+            liturgyNamesEl.textContent = '(لا يوجد ذكر)';
         }
 
         if (!hasApproved) grid.innerHTML = '<div class="empty-state">لا توجد مواعيد نشطة حالياً.</div>';
