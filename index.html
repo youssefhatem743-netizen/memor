@@ -95,7 +95,7 @@
         }
 
         .memorial-header::before {
-            content: "✝";
+            content: "\271D";
             position: absolute;
             font-size: 150px;
             color: rgba(212, 175, 55, 0.04);
@@ -329,7 +329,6 @@
             word-wrap: break-word;
         }
 
-        /* قسم القطعة الليتورجية في آخر الصفحة */
         .liturgy-footer-box {
             margin-top: 40px;
             padding: 28px 22px;
@@ -342,11 +341,12 @@
             overflow: hidden;
         }
         .liturgy-footer-box::before {
-            content: "✝";
+            content: "\271D";
             display: block;
-            font-size: 1.6rem;
+            font-size: 1.8rem;
             color: var(--accent-gold);
             margin-bottom: 10px;
+            line-height: 1;
         }
         .liturgy-text {
             font-family: 'Amiri', serif !important;
@@ -749,10 +749,10 @@
         <div class="empty-state">جاري تحميل المواعيد...</div>
     </div>
 
-    <!-- القطعة الليتورجية في آخر الصفحة -->
     <div class="liturgy-footer-box">
         <p class="liturgy-text">
-            وهؤلاء وكل أحد يارب الذين ذكرنا أسماءهم والذين لم نذكرهم، الذين في فكر كل واحد منا والذين نسوا فينا، الذين رقدوا وتنيحوا في الإيمان بالمسيح، اذكر يا رب عبادك
+            وهؤلاء وكل أحد يارب الذين ذكرنا أسماءهم والذين لم نذكرهم، الذين في فكر كل واحد منا والذين نسوا فينا، الذين رقدوا وتنيحوا في الإيمان بالمسيح، 
+            <span id="liturgyPhrase">اذكر يا رب عبادك</span>
             <span id="liturgyNames" class="liturgy-names-highlight"></span>
             أولئك يارب الذين أَخَذْتَ نفوسهم نيحهم في فردوس النعيم، في كورة الأحياء إلى الأبد، في أورشليم السمائية في ذلك الموضع، ونحن أيضاً الغرباء في هذا المكان إحفظنا في إيمانك وأنعم علينا بسلامك إلى التمام.
         </p>
@@ -783,7 +783,7 @@
         <form id="memorialForm" onsubmit="showPreview(event)">
             <div class="form-group">
                 <label>صفة / لقب المنتقل</label>
-                <select id="defTitleSelect" onchange="toggleCustomField(this, 'defCustomTitle', true)">
+                <select id="defTitleSelect" onchange="handleTitleChange(this)">
                     <option value="الأب الغالي">الأب الغالي</option>
                     <option value="الأم الغالية">الأم الغالية</option>
                     <option value="الشاب البار">الشاب البار</option>
@@ -794,6 +794,13 @@
                     <option value="custom">-- كتابة صفة مخصصة --</option>
                 </select>
                 <input type="text" id="defCustomTitle" style="display:none; margin-top: 8px;" placeholder="أدخل الصفة هنا" />
+            </div>
+            <div class="form-group">
+                <label>النوع</label>
+                <select id="defGender">
+                    <option value="male">ذكر</option>
+                    <option value="female">أنثى</option>
+                </select>
             </div>
             <div class="form-group">
                 <label>اسم المنتقل الكريم</label>
@@ -1027,6 +1034,17 @@
         openModal('adminImgModal');
     }
 
+    function handleTitleChange(select) {
+        toggleCustomField(select, 'defCustomTitle', true);
+        const femaleTitles = ['الأم الغالية', 'الابنة المباركة', 'الأخت الفاضلة'];
+        const maleTitles = ['الأب الغالي', 'الشاب البار', 'الابن الحبيب', 'الأخ الفاضل'];
+        if (femaleTitles.includes(select.value)) {
+            document.getElementById('defGender').value = 'female';
+        } else if (maleTitles.includes(select.value)) {
+            document.getElementById('defGender').value = 'male';
+        }
+    }
+
     function toggleCustomField(select, inputId, isRequired) {
         const input = document.getElementById(inputId);
         if (select.value === 'custom') {
@@ -1036,6 +1054,13 @@
             input.style.display = 'none';
             input.required = false;
         }
+    }
+
+    function isFemaleItem(item) {
+        if (item.gender === 'female') return true;
+        if (item.gender === 'male') return false;
+        const t = (item.title || '').trim();
+        return ['الأم', 'الابنة', 'الأخت', 'السيدة', 'الآنسة', 'الطفلة', 'الزوجة', 'الجدة', 'الغالية', 'المباركة', 'الفاضلة'].some(k => t.includes(k));
     }
 
     function handleImageUpload(event) {
@@ -1225,6 +1250,7 @@
             id: recordId,
             name: document.getElementById('defName').value.trim(),
             title: titleVal,
+            gender: document.getElementById('defGender').value,
             type: document.getElementById('defType').value,
             governorate: govVal,
             church: document.getElementById('defChurch').value.trim(),
@@ -1281,6 +1307,7 @@
         const grid = document.getElementById('memorialGrid');
         const pendingList = document.getElementById('pendingList');
         const activeAdminList = document.getElementById('activeAdminList');
+        const liturgyPhraseEl = document.getElementById('liturgyPhrase');
         const liturgyNamesEl = document.getElementById('liturgyNames');
         
         grid.innerHTML = '';
@@ -1292,13 +1319,14 @@
             grid.innerHTML = '<div class="empty-state">لا توجد مواعيد قداسات أو ذكريات مسجلة حالياً.</div>';
             pendingList.innerHTML = '<p style="color: var(--text-muted);">لا توجد طلبات معلقة للمراجعة.</p>';
             activeAdminList.innerHTML = '<p style="color: var(--text-muted);">لا توجد منشورات حالية.</p>';
+            liturgyPhraseEl.textContent = 'اذكر يا رب عبادك';
             liturgyNamesEl.textContent = 'المنتقلين،';
             return;
         }
 
         const nowTime = Date.now();
         let hasApproved = false, hasPending = false, hasActiveAdmin = false;
-        const approvedNames = [];
+        const approvedItems = [];
 
         keys.sort((a, b) => new Date(data[a].time) - new Date(data[b].time));
 
@@ -1321,7 +1349,7 @@
 
             if (item.status === 'approved') {
                 hasApproved = true;
-                if (item.name) approvedNames.push(item.name.trim());
+                if (item.name) approvedItems.push(item);
 
                 const card = document.createElement('div');
                 card.className = 'memorial-card';
@@ -1371,9 +1399,14 @@
             }
         }
 
-        if (approvedNames.length > 0) {
-            liturgyNamesEl.textContent = `(${approvedNames.join(' ، ')})`;
+        if (approvedItems.length === 1) {
+            liturgyPhraseEl.textContent = isFemaleItem(approvedItems[0]) ? 'اذكر يا رب نفس عبدتك' : 'اذكر يا رب نفس عبدك';
+            liturgyNamesEl.textContent = `(${approvedItems[0].name.trim()})`;
+        } else if (approvedItems.length > 1) {
+            liturgyPhraseEl.textContent = 'اذكر يا رب عبادك';
+            liturgyNamesEl.textContent = `(${approvedItems.map(i => i.name.trim()).join(' ، ')})`;
         } else {
+            liturgyPhraseEl.textContent = 'اذكر يا رب عبادك';
             liturgyNamesEl.textContent = 'المنتقلين،';
         }
 
