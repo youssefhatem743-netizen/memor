@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>سجل الذكريات وقداسات الأربعين والسنوية</title>
+    <title>سجل الذكريات وقداسات الأربعين والسنوية - Orthodox The Way</title>
     <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet" />
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
     <link href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.css" rel="stylesheet" />
@@ -22,9 +22,11 @@
         }
 
         body {
-            background-color: var(--bg-color);
             margin: 0;
             padding: 0;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: 'Cairo', sans-serif;
         }
 
         .memorial-wrapper * {
@@ -39,7 +41,7 @@
             color: var(--text-main);
             min-height: 100vh;
             padding: 12px;
-            line-height: 1.6;
+            line-height: 1.5;
             direction: rtl;
             text-align: right;
             width: 100%;
@@ -80,11 +82,11 @@
 
         .memorial-header {
             text-align: center;
-            padding: 40px 20px;
+            padding: 32px 18px;
             background: linear-gradient(145deg, #1e293b, #0f172a);
             border: 1px solid var(--border-color);
             border-radius: 18px;
-            margin-bottom: 25px;
+            margin-bottom: 22px;
             box-shadow: 0 12px 30px rgba(0,0,0,0.4);
             position: relative;
             overflow: hidden;
@@ -104,15 +106,15 @@
 
         .memorial-header h1 {
             color: var(--accent-gold);
-            font-size: clamp(1.4rem, 4vw, 2.2rem);
-            margin-bottom: 12px;
+            font-size: clamp(1.35rem, 4vw, 2.1rem);
+            margin-bottom: 10px;
             position: relative;
             z-index: 1;
         }
 
         .memorial-header p {
             color: #e2e8f0;
-            font-size: 1rem;
+            font-size: 0.95rem;
             position: relative;
             z-index: 1;
             max-width: 720px;
@@ -121,16 +123,16 @@
 
         .verse-ref {
             display: inline-block;
-            margin-top: 8px;
+            margin-top: 6px;
             color: var(--accent-gold);
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             font-weight: 600;
         }
 
         .actions-bar {
             display: flex;
             gap: 12px;
-            margin-bottom: 25px;
+            margin-bottom: 22px;
             flex-wrap: wrap;
             width: 100%;
         }
@@ -143,7 +145,7 @@
 
         .search-box input {
             width: 100%;
-            padding: 14px 45px 14px 16px;
+            padding: 13px 45px 13px 16px;
             background-color: var(--card-bg);
             border: 1px solid var(--border-color);
             border-radius: 12px;
@@ -170,7 +172,7 @@
             background: linear-gradient(135deg, #d4af37, #b48a10);
             color: #0b1120;
             font-weight: 700;
-            padding: 12px 24px;
+            padding: 12px 22px;
             border: none;
             border-radius: 12px;
             cursor: pointer;
@@ -178,7 +180,7 @@
             align-items: center;
             justify-content: center;
             gap: 10px;
-            font-size: 1rem;
+            font-size: 0.98rem;
             transition: 0.3s;
             box-shadow: 0 4px 15px rgba(212, 175, 55, 0.25);
         }
@@ -190,39 +192,42 @@
 
         .memorial-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
-            gap: 20px;
+            grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr));
+            gap: 18px;
             width: 100%;
         }
 
+        /* تصميم البطاقة بحجم مدمج ومناسب للسكرين شوت الكامل */
         .memorial-card {
             background-color: var(--card-bg);
             border: 1px solid var(--border-color);
             border-radius: 14px;
-            padding: 18px;
+            padding: 14px;
             position: relative;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
             transition: 0.3s;
-            box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.25);
             width: 100%;
             max-width: 100%;
         }
 
         .memorial-card:hover {
             border-color: var(--accent-gold);
-            transform: translateY(-4px);
+            transform: translateY(-3px);
         }
 
         .card-img-container {
-            width: 100%;
-            aspect-ratio: 1 / 1;
+            width: 175px;
+            height: 175px;
+            max-width: 100%;
             border-radius: 12px;
             overflow: hidden;
-            margin-bottom: 14px;
+            margin: 0 auto 10px auto;
             background: #0f172a;
-            border: 1px solid var(--border-color);
+            border: 1.5px solid rgba(212, 175, 55, 0.55);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
         }
 
         .card-img-container img {
@@ -236,98 +241,123 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 10px;
-            margin-bottom: 8px;
+            gap: 8px;
+            margin-bottom: 5px;
             flex-wrap: wrap;
         }
 
         .card-subtitle {
-            font-size: 0.9rem;
+            font-size: 0.84rem;
             color: #cbd5e1;
             font-weight: 600;
             display: flex;
             align-items: center;
-            gap: 6px;
+            gap: 5px;
         }
 
         .card-badge {
             background: rgba(212, 175, 55, 0.12);
             border: 1px solid rgba(212, 175, 55, 0.6);
             color: var(--accent-gold);
-            padding: 2px 10px;
+            padding: 2px 9px;
             border-radius: 20px;
-            font-size: 0.72rem;
+            font-size: 0.7rem;
             font-weight: 700;
             white-space: nowrap;
             flex-shrink: 0;
         }
 
         .card-title {
-            font-size: 1.3rem;
+            font-size: 1.12rem;
             color: var(--accent-gold);
-            margin-bottom: 14px;
-            line-height: 1.45;
+            margin-bottom: 9px;
+            line-height: 1.35;
             font-weight: 700;
-            padding-bottom: 10px;
+            padding-bottom: 7px;
             border-bottom: 1px solid rgba(51, 65, 85, 0.7);
             word-wrap: break-word;
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 6px;
         }
 
         .card-info {
-            margin-bottom: 9px;
-            font-size: 0.92rem;
+            margin-bottom: 6px;
+            font-size: 0.84rem;
             color: #cbd5e1;
             display: flex;
             align-items: flex-start;
-            gap: 8px;
+            gap: 7px;
+            line-height: 1.45;
         }
 
         .emoji-icon {
-            font-size: 1.05rem;
-            line-height: 1.4;
+            font-size: 0.95rem;
+            line-height: 1.35;
             flex-shrink: 0;
         }
 
         .condolence-text {
             background: rgba(11, 17, 32, 0.6);
-            padding: 12px;
+            padding: 8px 10px;
             border-radius: 8px;
-            font-size: 0.88rem;
-            margin-top: 12px;
+            font-size: 0.8rem;
+            margin-top: 8px;
             font-style: italic;
             border-right: 3px solid var(--accent-gold);
             color: #e2e8f0;
+            line-height: 1.5;
         }
 
         .telegram-section {
-            margin-top: 14px;
-            padding: 12px 14px;
+            margin-top: 9px;
+            padding: 8px 10px;
             background: rgba(212, 175, 55, 0.06);
             border: 1px solid rgba(212, 175, 55, 0.28);
-            border-radius: 10px;
+            border-radius: 9px;
             text-align: center;
             width: 100%;
         }
         .telegram-header {
-            font-size: 0.88rem;
+            font-size: 0.8rem;
             color: var(--accent-gold);
             font-weight: 700;
-            margin-bottom: 5px;
+            margin-bottom: 3px;
         }
         .telegram-names {
-            font-size: 0.9rem;
+            font-size: 0.82rem;
             color: #f8fafc;
             font-weight: 600;
-            line-height: 1.75;
+            line-height: 1.55;
             word-wrap: break-word;
         }
 
+        /* تعزية تطبيق Orthodox The Way أسفل كل بطاقة */
+        .app-condolence-footer {
+            margin-top: 10px;
+            padding: 8px 10px;
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.9), rgba(30, 41, 59, 0.85));
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            border-radius: 9px;
+            text-align: center;
+            font-size: 0.76rem;
+            color: #e2e8f0;
+            line-height: 1.55;
+        }
+        .app-condolence-footer .app-brand-name {
+            color: var(--accent-gold);
+            font-weight: 700;
+            display: inline-block;
+        }
+        .app-condolence-footer .cross-divider {
+            color: var(--accent-gold);
+            font-size: 0.85rem;
+            margin-left: 4px;
+        }
+
         .liturgy-footer-box {
-            margin-top: 40px;
-            padding: 28px 22px;
+            margin-top: 35px;
+            padding: 26px 20px;
             background: linear-gradient(145deg, rgba(30, 41, 59, 0.95), rgba(15, 23, 42, 0.98));
             border: 1px solid rgba(212, 175, 55, 0.45);
             border-radius: 18px;
@@ -432,6 +462,40 @@
 
         .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
             border-color: var(--accent-gold);
+        }
+
+        /* مربع الموافقة الإجباري على سياسات التطبيق */
+        .policy-agreement-box {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(212, 175, 55, 0.08);
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            border-radius: 10px;
+            padding: 12px 14px;
+            margin: 14px 0 12px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .policy-agreement-box:hover {
+            border-color: var(--accent-gold);
+            background: rgba(212, 175, 55, 0.13);
+        }
+        .policy-agreement-box input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            accent-color: var(--accent-gold);
+            cursor: pointer;
+            flex-shrink: 0;
+            margin: 0;
+        }
+        .policy-agreement-box label {
+            margin: 0;
+            color: #f8fafc;
+            font-size: 0.92rem;
+            font-weight: 600;
+            cursor: pointer;
+            line-height: 1.4;
         }
 
         .admin-only-notice {
@@ -542,7 +606,6 @@
             cursor: pointer;
         }
 
-        /* شبكة معاينة صور الإثبات المتعددة */
         .proof-thumbs-grid {
             display: flex;
             flex-wrap: wrap;
@@ -570,7 +633,6 @@
             left: -6px;
         }
 
-        /* محرر الصور الكامل */
         #cropModal {
             z-index: 10005;
         }
@@ -672,7 +734,7 @@
             font-weight: 700;
             font-size: 1rem;
             cursor: pointer;
-            margin-top: 10px;
+            margin-top: 8px;
             transition: 0.2s;
         }
         .submit-btn:hover { background: var(--accent-gold-hover); }
@@ -703,8 +765,8 @@
         .preview-notice {
             text-align: center;
             color: var(--accent-gold);
-            font-size: 0.92rem;
-            margin-bottom: 14px;
+            font-size: 0.9rem;
+            margin-bottom: 12px;
             background: rgba(212, 175, 55, 0.08);
             padding: 8px 12px;
             border-radius: 8px;
@@ -860,348 +922,355 @@
 <body>
 
 <div class="memorial-wrapper">
-<div class="memorial-container">
-    <button class="admin-lock-btn" onclick="openModal('adminModal')" title="لوحة التحكم">
-        <i class="fa-solid fa-lock"></i>
-    </button>
-
-    <div class="memorial-header">
-        <h1>سجل الذكريات وقداسات الأربعين والسنوية</h1>
-        <p>
-            "أَنَا هُوَ الْقِيَامَةُ وَالْحَيَاةُ. مَنْ آمَنَ بِي وَلَوْ مَاتَ فَسَيَحْيَا، وَكُلُّ مَنْ كَانَ حَيًّا وَآمَنَ بِي فَلَنْ يَمُوتَ إِلَى الأَبَدِ."
-            <br />
-            <span class="verse-ref">(إنجيل يوحنا 11: 25-26)</span>
-        </p>
-    </div>
-
-    <div class="actions-bar">
-        <div class="search-box">
-            <input id="searchInput" onkeyup="filterMemorials()" placeholder="ابحث بالاسم، المحافظة، الكنيسة، أو الدولة..." type="text" />
-            <i class="fa-solid fa-magnifying-glass"></i>
-        </div>
-        <button class="btn-primary-custom" onclick="openModal('freeServiceModal')">
-            <i class="fa-solid fa-plus-circle"></i> إضافة ميعاد ذكرى
+    <div class="memorial-container">
+        <button class="admin-lock-btn" onclick="openModal('adminModal')" title="لوحة التحكم">
+            <i class="fa-solid fa-lock"></i>
         </button>
-    </div>
 
-    <div class="memorial-grid" id="memorialGrid">
-        <div class="empty-state">جاري تحميل المواعيد...</div>
-    </div>
-
-    <div class="liturgy-footer-box">
-        <p class="liturgy-text">
-            وهؤلاء وكل أحد يارب الذين ذكرنا أسماءهم والذين لم نذكرهم، الذين في فكر كل واحد منا والذين ليسوا فينا. الذين رقدوا وتنيحوا في الإيمان بالمسيح،
-            <span id="liturgyPhrase"></span>
-            <span class="liturgy-names-highlight" id="liturgyNames">(لا يوجد ذكر)</span>
-            تَفَضَّل يارب نيّح نفوسهم جميعاً في حضن آبائنا القديسين إبراهيم وإسحق ويعقوب، عُلهم في موضع خضرة على ماء الراحة في فردوس النعيم، الموضع الذي هرب منه الحزن والكآبة والتنهد في نور قديسيك.
-            <br />
-            أولئك يارب الذين أخذت نفوسهم نيّحهم في فردوس النعيم في كورة الأحياء إلى الأبد، في أورشليم السمائية في ذلك الموضع، ونحن أيضاً الغرباء في هذا المكان احفظنا في إيمانك، وأنعم علينا بسلامك إلى التمام.
-        </p>
-    </div>
-
-    <div class="admin-section" id="adminSection" style="display: none;">
-        <div class="admin-header-bar">
-            <h2 style="color: var(--accent-gold);"><i class="fa-solid fa-shield-halved"></i> لوحة تحكم الإدارة</h2>
-            <button class="btn-reject" onclick="logoutAdmin()"><i class="fa-solid fa-right-from-bracket"></i> إغلاق اللوحة</button>
+        <div class="memorial-header">
+            <h1>سجل الذكريات وقداسات الأربعين والسنوية</h1>
+            <p>
+                "أَنَا هُوَ الْقِيَامَةُ وَالْحَيَاةُ. مَنْ آمَنَ بِي وَلَوْ مَاتَ فَسَيَحْيَا، وَكُلُّ مَنْ كَانَ حَيًّا وَآمَنَ بِي فَلَنْ يَمُوتَ إِلَى الأَبَدِ."
+                <br />
+                <span class="verse-ref">(إنجيل يوحنا 11: 25-26)</span>
+            </p>
         </div>
-        
-        <h3 style="color: #cbd5e1; font-size: 1.05rem; margin-bottom: 12px;">الطلبات بانتظار الموافقة:</h3>
-        <div id="pendingList" style="margin-bottom: 30px;"></div>
 
-        <h3 style="color: #cbd5e1; font-size: 1.05rem; margin-bottom: 12px;">المنشورات الحالية:</h3>
-        <div id="activeAdminList"></div>
-    </div>
-</div>
-
-<!--نافذة توضيح أن الخدمة مجانية والتقدمة اختيارية-->
-<div class="modal-overlay" id="freeServiceModal" onclick="closeOnOverlay(event, 'freeServiceModal')">
-    <div class="modal-content success-modal-content">
-        <div class="success-modal-icon">✝️</div>
-        <h3 class="success-modal-title">هذه الخدمة مجانية بالكامل</h3>
-        <span class="free-verse">"مَجَّانًا أَخَذْتُمْ، مَجَّانًا أَعْطُوا." (متى 10: 8)</span>
-        <div class="free-service-box">
-            نود أن نوضح لكم أن خدمة نشر مواعيد قداسات الأربعين والذكريات السنوية <strong>مجانية بالكامل</strong> دون أي رسوم، وهي مقدمة من تطبيق <strong>Orthodox The Way</strong> لمشاركة أحبائكم في الصلاة.
-            <br /><br />
-            وإذا كنت ترغب من محبتك في تقديم <strong>تقدمة أو دعم اختياري</strong> للمساهمة في استمرار الخدمة وتطويرها، يمكنك التواصل معنا من خلال أيقونة الترس (⚙️) في أعلى التطبيق ثم اختيار <strong>تواصل</strong>.
-            <br />
-            <span style="color: var(--accent-gold); font-weight: 700;">يمكنك المتابعة وإضافة الذكرى الآن مجاناً وبكل محبة.</span>
-        </div>
-        <div class="preview-actions" style="margin-top: 10px;">
-            <button class="btn-secondary-custom" onclick="closeModal('freeServiceModal')" type="button">إلغاء</button>
-            <button class="submit-btn" onclick="proceedToAddForm()" type="button">
-                <i class="fa-solid fa-arrow-left"></i> متابعة لإضافة الذكرى
+        <div class="actions-bar">
+            <div class="search-box">
+                <input id="searchInput" onkeyup="filterMemorials()" placeholder="ابحث بالاسم، المحافظة، الكنيسة، أو الدولة..." type="text" />
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </div>
+            <button class="btn-primary-custom" onclick="openModal('freeServiceModal')">
+                <i class="fa-solid fa-plus-circle"></i> إضافة ميعاد ذكرى
             </button>
         </div>
-    </div>
-</div>
 
-<!--نافذة إضافة ميعاد جديد-->
-<div class="modal-overlay" id="addModal" onclick="closeOnOverlay(event, 'addModal')">
-    <div class="modal-content">
-        <div class="modal-header-custom">
-            <h3 id="addModalTitle">إضافة موعد قداس أربعين أو ذكرى سنوية</h3>
-            <button class="close-modal" onclick="closeModal('addModal')">×</button>
+        <div class="memorial-grid" id="memorialGrid">
+            <div class="empty-state">جاري تحميل المواعيد...</div>
         </div>
 
-        <form id="memorialForm" onsubmit="showPreview(event)">
-            <div class="form-group">
-                <label>صفة / لقب المنتقل</label>
-                <select id="defTitleSelect" onchange="handleTitleChange(this)">
-                    <option value="الأب الغالي">الأب الغالي</option>
-                    <option value="الأم الغالية">الأم الغالية</option>
-                    <option value="الشاب البار">الشاب البار</option>
-                    <option value="الابنة المباركة">الابنة المباركة</option>
-                    <option value="الابن الحبيب">الابن الحبيب</option>
-                    <option value="الأخ الفاضل">الأخ الفاضل</option>
-                    <option value="الأخت الفاضلة">الأخت الفاضلة</option>
-                    <option value="custom">-- كتابة صفة مخصصة --</option>
-                </select>
-                <input id="defCustomTitle" placeholder="أدخل الصفة هنا" style="display: none; margin-top: 8px;" type="text" />
-            </div>
-            <div class="form-group">
-                <label>النوع</label>
-                <select id="defGender">
-                    <option value="male">ذكر</option>
-                    <option value="female">أنثى</option>
-                </select>
-            </div>
-            <div class="form-group">
-                <label>اسم المنتقل الكريم</label>
-                <input id="defName" placeholder="أدخل الاسم" required="required" type="text" />
-            </div>
-            <div class="form-group">
-                <label>نوع الذكرى</label>
-                <select id="defType">
-                    <option value="قداس الأربعين">قداس الأربعين</option>
-                    <option value="الذكرى السنوية الأولى">الذكرى السنوية الأولى</option>
-                    <option value="ذكرى سنوية">ذكرى سنوية</option>
-                    <option value="قداس الثالث">قداس الثالث</option>
-                </select>
-            </div>
-            <div class="form-group">
-                <label>المحافظة / الدولة</label>
-                <select id="defGovernorate" onchange="toggleCustomField(this, 'defCustomGov', true)" required="required">
-                    <option value="القاهرة">القاهرة</option>
-                    <option value="الجيزة">الجيزة</option>
-                    <option value="الإسكندرية">الإسكندرية</option>
-                    <option value="القليوبية">القليوبية</option>
-                    <option value="الشرقية">الشرقية</option>
-                    <option value="الغربية">الغربية</option>
-                    <option value="المنوفية">المنوفية</option>
-                    <option value="الدقهلية">الدقهلية</option>
-                    <option value="البحيرة">البحيرة</option>
-                    <option value="كفر الشيخ">كفر الشيخ</option>
-                    <option value="المنيا">المنيا</option>
-                    <option value="أسيوط">أسيوط</option>
-                    <option value="سوهاج">سوهاج</option>
-                    <option value="قنا">قنا</option>
-                    <option value="الأقصر">الأقصر</option>
-                    <option value="أسوان">أسوان</option>
-                    <option value="custom">-- محافظة أخرى أو خارج مصر --</option>
-                </select>
-                <input id="defCustomGov" placeholder="أدخل اسم المحافظة أو الدولة" style="display: none; margin-top: 8px;" type="text" />
-            </div>
-            <div class="form-group">
-                <label>اسم الكنيسة</label>
-                <input id="defChurch" placeholder="أدخل اسم الكنيسة" required="required" type="text" />
-            </div>
-            <div class="form-group">
-                <label>العنوان بالتفصيل (المركز / الشارع / المنطقة)</label>
-                <input id="defAddress" placeholder="أدخل العنوان بالتفصيل" required="required" type="text" />
-            </div>
-            <div class="form-group">
-                <label>تاريخ ووقت ميعاد القداس</label>
-                <input id="defTime" required="required" type="datetime-local" />
-                <small style="color: var(--text-muted); display: block; font-size: 0.8rem; margin-top: 5px;">يُحذف الميعاد تلقائياً بعد مرور 3 ساعات من وقت القداس.</small>
-            </div>
-            
-            <div style="background: rgba(212, 175, 55, 0.05); border-radius: 10px; border: 1px dashed var(--accent-gold); margin-bottom: 15px; padding: 14px;">
-                <label style="color: var(--accent-gold); display: block; font-weight: bold; margin-bottom: 8px;">تلغرافياً / أسماء المعزين (اختياري)</label>
-                <div class="form-group" style="margin-bottom: 10px;">
-                    <input id="telegramName1" placeholder="أدخل اسم العائلة أو مقدم الدعوة" type="text" />
-                </div>
-                <div class="form-group" style="margin-bottom: 0px;">
-                    <input id="telegramName2" placeholder="أدخل اسماً إضافياً (اختياري)" type="text" />
-                </div>
+        <div class="liturgy-footer-box">
+            <p class="liturgy-text">
+                وهؤلاء وكل أحد يارب الذين ذكرنا أسماءهم والذين لم نذكرهم، الذين في فكر كل واحد منا والذين ليسوا فينا. الذين رقدوا وتنيحوا في الإيمان بالمسيح،
+                <span id="liturgyPhrase"></span>
+                <span class="liturgy-names-highlight" id="liturgyNames">(لا يوجد ذكر)</span>
+                تَفَضَّل يارب نيّح نفوسهم جميعاً في حضن آبائنا القديسين إبراهيم وإسحق ويعقوب، عُلهم في موضع خضرة على ماء الراحة في فردوس النعيم، الموضع الذي هرب منه الحزن والكآبة والتنهد في نور قديسيك.
+                <br />
+                أولئك يارب الذين أخذت نفوسهم نيّحهم في فردوس النعيم في كورة الأحياء إلى الأبد، في أورشليم السمائية في ذلك الموضع، ونحن أيضاً الغرباء في هذا المكان احفظنا في إيمانك، وأنعم علينا بسلامك إلى التمام.
+            </p>
+        </div>
+
+        <div class="admin-section" id="adminSection" style="display: none;">
+            <div class="admin-header-bar">
+                <h2 style="color: var(--accent-gold);"><i class="fa-solid fa-shield-halved"></i> لوحة تحكم الإدارة</h2>
+                <button class="btn-reject" onclick="logoutAdmin()"><i class="fa-solid fa-right-from-bracket"></i> إغلاق اللوحة</button>
             </div>
 
-            <!--صورة المنتقل الكريم-->
-            <div class="form-group">
-                <label>صورة المنتقل الكريم (اختياري - من الجهاز)</label>
-                <div class="upload-box">
-                    <label class="upload-label" for="defImageFile">
-                        <i class="fa-solid fa-cloud-arrow-up"></i>
-                        <span id="uploadLabelText">اضغط هنا لاختيار صورة من جهازك وتعديلها</span>
-                    </label>
-                    <input accept="image/*" id="defImageFile" onchange="handleImageUpload(event)" type="file" />
-                    <div class="image-preview-wrapper" id="imagePreviewWrapper">
-                        <img alt="معاينة الصورة" id="imagePreview" src="" />
-                        <button class="remove-img-btn" onclick="clearUploadedImage()" title="إزالة الصورة" type="button">×</button>
-                        <div>
-                            <button class="recrop-img-btn" onclick="openCropModalWithOriginal()" type="button">
-                                <i class="fa-solid fa-sliders"></i> إعادة قص وتعديل الصورة
-                            </button>
+            <h3 style="color: #cbd5e1; font-size: 1.05rem; margin-bottom: 12px;">الطلبات بانتظار الموافقة:</h3>
+            <div id="pendingList" style="margin-bottom: 30px;"></div>
+
+            <h3 style="color: #cbd5e1; font-size: 1.05rem; margin-bottom: 12px;">المنشورات الحالية:</h3>
+            <div id="activeAdminList"></div>
+        </div>
+    </div>
+
+    <!-- نافذة توضيح أن الخدمة مجانية والتقدمة اختيارية -->
+    <div class="modal-overlay" id="freeServiceModal" onclick="closeOnOverlay(event, 'freeServiceModal')">
+        <div class="modal-content success-modal-content">
+            <div class="success-modal-icon">✝️</div>
+            <h3 class="success-modal-title">هذه الخدمة مجانية بالكامل</h3>
+            <span class="free-verse">"مَجَّانًا أَخَذْتُمْ، مَجَّانًا أَعْطُوا." (متى 10: 8)</span>
+            <div class="free-service-box">
+                نود أن نوضح لكم أن خدمة نشر مواعيد قداسات الأربعين والذكريات السنوية <strong>مجانية بالكامل</strong> دون أي رسوم، وهي مقدمة من تطبيق <strong>Orthodox The Way</strong> لمشاركة أحبائكم في الصلاة.
+                <br /><br />
+                وإذا كنت ترغب من محبتك في تقديم <strong>تقدمة أو دعم اختياري</strong> للمساهمة في استمرار الخدمة وتطويرها، يمكنك التواصل معنا من خلال أيقونة الترس (⚙️) في أعلى التطبيق ثم اختيار <strong>تواصل</strong>.
+                <br />
+                <span style="color: var(--accent-gold); font-weight: 700;">يمكنك المتابعة وإضافة الذكرى الآن مجاناً وبكل محبة.</span>
+            </div>
+            <div class="preview-actions" style="margin-top: 10px;">
+                <button class="btn-secondary-custom" onclick="closeModal('freeServiceModal')" type="button">إلغاء</button>
+                <button class="submit-btn" onclick="proceedToAddForm()" type="button">
+                    <i class="fa-solid fa-arrow-left"></i> متابعة لإضافة الذكرى
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة إضافة ميعاد جديد -->
+    <div class="modal-overlay" id="addModal" onclick="closeOnOverlay(event, 'addModal')">
+        <div class="modal-content">
+            <div class="modal-header-custom">
+                <h3 id="addModalTitle">إضافة موعد قداس أربعين أو ذكرى سنوية</h3>
+                <button class="close-modal" onclick="closeModal('addModal')">×</button>
+            </div>
+
+            <form id="memorialForm" onsubmit="showPreview(event)">
+                <div class="form-group">
+                    <label>صفة / لقب المنتقل</label>
+                    <select id="defTitleSelect" onchange="handleTitleChange(this)">
+                        <option value="الأب الغالي">الأب الغالي</option>
+                        <option value="الأم الغالية">الأم الغالية</option>
+                        <option value="الشاب البار">الشاب البار</option>
+                        <option value="الابنة المباركة">الابنة المباركة</option>
+                        <option value="الابن الحبيب">الابن الحبيب</option>
+                        <option value="الأخ الفاضل">الأخ الفاضل</option>
+                        <option value="الأخت الفاضلة">الأخت الفاضلة</option>
+                        <option value="custom">-- كتابة صفة مخصصة --</option>
+                    </select>
+                    <input id="defCustomTitle" placeholder="أدخل الصفة هنا" style="display: none; margin-top: 8px;" type="text" />
+                </div>
+                <div class="form-group">
+                    <label>النوع</label>
+                    <select id="defGender">
+                        <option value="male">ذكر</option>
+                        <option value="female">أنثى</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>اسم المنتقل الكريم</label>
+                    <input id="defName" placeholder="أدخل الاسم" required type="text" />
+                </div>
+                <div class="form-group">
+                    <label>نوع الذكرى</label>
+                    <select id="defType">
+                        <option value="قداس الأربعين">قداس الأربعين</option>
+                        <option value="الذكرى السنوية الأولى">الذكرى السنوية الأولى</option>
+                        <option value="ذكرى سنوية">ذكرى سنوية</option>
+                        <option value="قداس الثالث">قداس الثالث</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>المحافظة / الدولة</label>
+                    <select id="defGovernorate" onchange="toggleCustomField(this, 'defCustomGov', true)" required>
+                        <option value="القاهرة">القاهرة</option>
+                        <option value="الجيزة">الجيزة</option>
+                        <option value="الإسكندرية">الإسكندرية</option>
+                        <option value="القليوبية">القليوبية</option>
+                        <option value="الشرقية">الشرقية</option>
+                        <option value="الغربية">الغربية</option>
+                        <option value="المنوفية">المنوفية</option>
+                        <option value="الدقهلية">الدقهلية</option>
+                        <option value="البحيرة">البحيرة</option>
+                        <option value="كفر الشيخ">كفر الشيخ</option>
+                        <option value="المنيا">المنيا</option>
+                        <option value="أسيوط">أسيوط</option>
+                        <option value="سوهاج">سوهاج</option>
+                        <option value="قنا">قنا</option>
+                        <option value="الأقصر">الأقصر</option>
+                        <option value="أسوان">أسوان</option>
+                        <option value="custom">-- محافظة أخرى أو خارج مصر --</option>
+                    </select>
+                    <input id="defCustomGov" placeholder="أدخل اسم المحافظة أو الدولة" style="display: none; margin-top: 8px;" type="text" />
+                </div>
+                <div class="form-group">
+                    <label>اسم الكنيسة</label>
+                    <input id="defChurch" placeholder="أدخل اسم الكنيسة" required type="text" />
+                </div>
+                <div class="form-group">
+                    <label>العنوان بالتفصيل (المركز / الشارع / المنطقة)</label>
+                    <input id="defAddress" placeholder="أدخل العنوان بالتفصيل" required type="text" />
+                </div>
+                <div class="form-group">
+                    <label>تاريخ ووقت ميعاد القداس</label>
+                    <input id="defTime" required type="datetime-local" />
+                    <small style="color: var(--text-muted); display: block; font-size: 0.8rem; margin-top: 5px;">يُحذف الميعاد تلقائياً بعد مرور 3 ساعات من وقت القداس.</small>
+                </div>
+
+                <div style="background: rgba(212, 175, 55, 0.05); border-radius: 10px; border: 1px dashed var(--accent-gold); margin-bottom: 15px; padding: 14px;">
+                    <label style="color: var(--accent-gold); display: block; font-weight: bold; margin-bottom: 8px;">تلغرافياً / أسماء المعزين (اختياري)</label>
+                    <div class="form-group" style="margin-bottom: 10px;">
+                        <input id="telegramName1" placeholder="أدخل اسم العائلة أو مقدم الدعوة" type="text" />
+                    </div>
+                    <div class="form-group" style="margin-bottom: 0px;">
+                        <input id="telegramName2" placeholder="أدخل اسماً إضافياً (اختياري)" type="text" />
+                    </div>
+                </div>
+
+                <!-- صورة المنتقل الكريم -->
+                <div class="form-group">
+                    <label>صورة المنتقل الكريم (اختياري - من الجهاز)</label>
+                    <div class="upload-box">
+                        <label class="upload-label" for="defImageFile">
+                            <i class="fa-solid fa-cloud-arrow-up"></i>
+                            <span id="uploadLabelText">اضغط هنا لاختيار صورة من جهازك وتعديلها</span>
+                        </label>
+                        <input accept="image/*" id="defImageFile" onchange="handleImageUpload(event)" type="file" />
+                        <div class="image-preview-wrapper" id="imagePreviewWrapper">
+                            <img alt="معاينة الصورة" id="imagePreview" src="" />
+                            <button class="remove-img-btn" onclick="clearUploadedImage()" title="إزالة الصورة" type="button">×</button>
+                            <div>
+                                <button class="recrop-img-btn" onclick="openCropModalWithOriginal()" type="button">
+                                    <i class="fa-solid fa-sliders"></i> إعادة قص وتعديل الصورة
+                                </button>
+                            </div>
                         </div>
                     </div>
                 </div>
-            </div>
 
-            <!--قسم إثبات حالة الوفاة (يدعم عدة صور - للأدمن فقط)-->
-            <div class="form-group">
-                <label>إثبات حالة الوفاة (شهادة الوفاة أو صور بوست/نعى - يمكنك إضافة حتى 5 صور) <span style="color: var(--danger);">*</span></label>
-                <div class="admin-only-notice">
-                    <i class="fa-solid fa-lock"></i>
-                    <div>
-                        <strong>ملاحظة هامة للخصوصية:</strong> هذه الخانة مخصصة للظهور للأدمن فقط للمراجعة والتوثيق، ولا تقلق لن تظهر للجميع نهائياً.
+                <!-- قسم إثبات حالة الوفاة (يدعم عدة صور - للأدمن فقط) -->
+                <div class="form-group">
+                    <label>إثبات حالة الوفاة (شهادة الوفاة أو صور بوست/نعى - يمكنك إضافة حتى 5 صور) <span style="color: var(--danger);">*</span></label>
+                    <div class="admin-only-notice">
+                        <i class="fa-solid fa-lock"></i>
+                        <div>
+                            <strong>ملاحظة هامة للخصوصية:</strong> هذه الخانة مخصصة للظهور للأدمن فقط للمراجعة والتوثيق، ولا تقلق لن تظهر للجميع نهائياً.
+                        </div>
+                    </div>
+                    <div class="upload-box">
+                        <label class="upload-label" for="defProofFile">
+                            <i class="fa-solid fa-file-shield"></i>
+                            <span id="proofLabelText">اضغط هنا لرفع صورة أو أكثر كإثبات (شهادة وفاة / بوست نعي)</span>
+                        </label>
+                        <input accept="image/*" id="defProofFile" multiple onchange="handleProofUpload(event)" type="file" />
+                        <div class="proof-thumbs-grid" id="proofThumbsGrid"></div>
                     </div>
                 </div>
-                <div class="upload-box">
-                    <label class="upload-label" for="defProofFile">
-                        <i class="fa-solid fa-file-shield"></i>
-                        <span id="proofLabelText">اضغط هنا لرفع صورة أو أكثر كإثبات (شهادة وفاة / بوست نعي)</span>
-                    </label>
-                    <input accept="image/*" id="defProofFile" multiple onchange="handleProofUpload(event)" type="file" />
-                    <div class="proof-thumbs-grid" id="proofThumbsGrid"></div>
+
+                <div class="form-group">
+                    <label>آية العزاء أو كلمة تعزية</label>
+                    <select id="defCondolenceSelect" onchange="toggleCustomField(this, 'defCustomCondolence', false)" style="margin-bottom: 8px;">
+                        <option value="طُوبَى لِلَّذِي تَخْتَارُهُ وَتُقَرِّبُهُ لِيَسْكُنَ فِي دِيَارِكَ. (مزمور 65: 4)">طُوبَى لِلَّذِي تَخْتَارُهُ وَتُقَرِّبُهُ لِيَسْكُنَ فِي دِيَارِكَ (مزمور 65: 4)</option>
+                        <option value="أَمَّا أَنَا فَسَأَرَاكُمْ أَيْضًا فَتَفْرَحُ قُلُوبُكُمْ، وَلاَ يَنْزِعُ أَحَدٌ فَرَحَكُمْ مِنْكُمْ. (يوحنا 16: 22)">سَأَرَاكُمْ أَيْضًا فَتَفْرَحُ قُلُوبُكُمْ، وَلاَ يَنْزِعُ أَحَدٌ فَرَحَكُمْ مِنْكُمْ (يوحنا 16: 22)</option>
+                        <option value="قَدْ جَاهَدْتُ الْجِهَادَ الْحَسَنَ، أَكْمَلْتُ السَّعْيَ، حَفِظْتُ الإِيمَانَ. (2 تيموثاوس 4: 7)">قَدْ جَاهَدْتُ الْجِهَادَ الْحَسَنَ، أَكْمَلْتُ السَّعْيَ، حَفِظْتُ الإِيمَانَ (2 تيموثاوس 4: 7)</option>
+                        <option value="لِي اشْتِهَاءٌ أَنْ أَنْطَلِقَ وَأَكُونَ مَعَ الْمَسِيحِ، ذَاكَ أَفْضَلُ جِدًّا. (فيلبي 1: 23)">لِي اشْتِهَاءٌ أَنْ أَنْطَلِقَ وَأَكُونَ مَعَ الْمَسِيحِ، ذَاكَ أَفْضَلُ جِدًّا (فيلبي 1: 23)</option>
+                        <option value="لِيُعْطِ الرَّبُّ نِيَاحًا لِنَفْسِهِ فِي فِرْدَوْسِ النَّعِيمِ، فِي أَحْضَانِ آبَائِنَا الْقِدِّيسِينَ إِبْرَاهِيمَ وَإِسْحَقَ وَيَعْقُوبَ.">نياحاً لنفسه في فردوس النعيم في أحضان آبائنا القديسين</option>
+                        <option value="custom">-- كتابة آية أو تعزية مخصصة --</option>
+                    </select>
+                    <textarea id="defCustomCondolence" placeholder="اكتب آية أو تعزية مسيحية من اختيارك..." rows="3" style="display: none;"></textarea>
+                </div>
+
+                <!-- خيار الموافقة الإجباري -->
+                <div class="policy-agreement-box" onclick="if(event.target.tagName !== 'INPUT' && event.target.tagName !== 'LABEL') document.getElementById('agreePolicies').click();">
+                    <input id="agreePolicies" required type="checkbox" />
+                    <label for="agreePolicies">أوافق وأحترم سياسات وقوانين التطبيق <span style="color: var(--danger);">*</span></label>
+                </div>
+
+                <button class="submit-btn" type="submit"><i class="fa-solid fa-eye"></i> معاينة قبل النشر</button>
+            </form>
+
+            <div id="previewContainer" style="display: none;">
+                <div class="preview-notice">
+                    هكذا ستظهر بطاقة الذكرى للجميع بعد موافقة الإدارة (صور الإثبات مخفية وتظهر للأدمن فقط):
+                </div>
+                <div id="previewCardWrapper"></div>
+                <div class="preview-actions">
+                    <button class="btn-secondary-custom" onclick="backToForm()" type="button">
+                        <i class="fa-solid fa-pen"></i> تعديل البيانات
+                    </button>
+                    <button class="submit-btn" id="confirmSubmitBtn" onclick="confirmSubmitMemorial()" type="button">
+                        <i class="fa-solid fa-paper-plane"></i> تأكيد وإرسال للمراجعة
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة رسالة التأكيد بعد إرسال الطلب -->
+    <div class="modal-overlay" id="successModal">
+        <div class="modal-content success-modal-content">
+            <div class="success-modal-icon">🕊️</div>
+            <h3 class="success-modal-title">تعيش وتفتكر.. مع المسيح ذاك أفضل جداً</h3>
+            <div class="success-modal-text">
+                تم إرسال طلبك للإدارة وهو حالياً تحت المراجعة، برجاء التحلي بالصبر. ولو طالت مدة المراجعة يرجى الضغط على الترس (⚙️) في أعلى التطبيق ثم الضغط على <strong>تواصل</strong> وبعدها <strong>تواصل واتساب</strong>.
+                <br /><br />
+                يرجى عدم عمل أكثر من طلب واحد؛ قم بتقديمه مرة واحدة فقط، وعند عمل الطلب أكثر من مرة يتم الرفض تلقائياً.
+                <span class="success-modal-brand">(شكراً لاستخدامكم الخدمة المقدمة من تطبيق Orthodox The Way)</span>
+            </div>
+            <button class="submit-btn" onclick="closeModal('successModal')" type="button">حسناً موافق</button>
+        </div>
+    </div>
+
+    <!-- نافذة تكبير الصورة أو صور الإثبات للأدمن -->
+    <div class="modal-overlay" id="adminImgModal" onclick="closeOnOverlay(event, 'adminImgModal')">
+        <div class="modal-content" style="max-width: 540px; text-align: center;">
+            <div class="modal-header-custom">
+                <h3 id="adminImgModalTitle">معاينة الصورة</h3>
+                <button class="close-modal" onclick="closeModal('adminImgModal')">×</button>
+            </div>
+            <div class="admin-gallery-container" id="adminGalleryContainer"></div>
+        </div>
+    </div>
+
+    <!-- نافذة تعديل وقص الصورة الكاملة -->
+    <div class="modal-overlay" id="cropModal">
+        <div class="modal-content" style="max-width: 540px;">
+            <div class="modal-header-custom">
+                <h3><i class="fa-solid fa-sliders"></i> تعديل وقص الصورة</h3>
+                <button class="close-modal" onclick="cancelCrop()">×</button>
+            </div>
+
+            <div class="crop-container" id="cropContainerBox">
+                <img alt="صورة للتعديل" id="cropTargetImage" src="" />
+            </div>
+
+            <div class="crop-tools">
+                <button class="crop-tool-btn" onclick="cropperZoom(0.15)" title="تكبير" type="button"><i class="fa-solid fa-magnifying-glass-plus"></i></button>
+                <button class="crop-tool-btn" onclick="cropperZoom(-0.15)" title="تصغير" type="button"><i class="fa-solid fa-magnifying-glass-minus"></i></button>
+                <button class="crop-tool-btn" onclick="cropperRotate(-90)" title="تدوير يسار" type="button"><i class="fa-solid fa-rotate-left"></i></button>
+                <button class="crop-tool-btn" onclick="cropperRotate(90)" title="تدوير يمين" type="button"><i class="fa-solid fa-rotate-right"></i></button>
+                <button class="crop-tool-btn" onclick="cropperFlip('x')" title="قلب أفقي" type="button"><i class="fa-solid fa-left-right"></i></button>
+                <button class="crop-tool-btn" onclick="cropperFlip('y')" title="قلب رأسي" type="button"><i class="fa-solid fa-up-down"></i></button>
+                <button class="crop-tool-btn" onclick="resetImageEdits()" title="إعادة ضبط" type="button"><i class="fa-solid fa-arrows-rotate"></i></button>
+            </div>
+
+            <div class="filter-presets">
+                <button class="preset-btn active" onclick="applyPreset('normal', this)" type="button">أصلي</button>
+                <button class="preset-btn" onclick="applyPreset('bw', this)" type="button">أبيض وأسود</button>
+                <button class="preset-btn" onclick="applyPreset('warm', this)" type="button">دافئ كلاسيكي</button>
+                <button class="preset-btn" onclick="applyPreset('vivid', this)" type="button">إضاءة محسّنة</button>
+            </div>
+
+            <div class="editor-sliders">
+                <div class="slider-row">
+                    <label>السطوع</label>
+                    <input id="editBrightness" max="160" min="50" oninput="updateLiveFilters()" type="range" value="100" />
+                    <span class="slider-val" id="valBrightness">100%</span>
+                </div>
+                <div class="slider-row">
+                    <label>التباين</label>
+                    <input id="editContrast" max="160" min="50" oninput="updateLiveFilters()" type="range" value="100" />
+                    <span class="slider-val" id="valContrast">100%</span>
+                </div>
+                <div class="slider-row">
+                    <label>التشبع</label>
+                    <input id="editSaturate" max="200" min="0" oninput="updateLiveFilters()" type="range" value="100" />
+                    <span class="slider-val" id="valSaturate">100%</span>
                 </div>
             </div>
 
+            <div class="preview-actions" style="margin-top: 8px;">
+                <button class="btn-secondary-custom" onclick="cancelCrop()" type="button">إلغاء</button>
+                <button class="submit-btn" onclick="applyCrop()" type="button">
+                    <i class="fa-solid fa-check"></i> اعتماد وحفظ التعديل
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة تسجيل دخول الأدمن -->
+    <div class="modal-overlay" id="adminModal" onclick="closeOnOverlay(event, 'adminModal')">
+        <div class="modal-content" style="max-width: 400px;">
+            <div class="modal-header-custom">
+                <h3>تسجيل الدخول للإدارة</h3>
+                <button class="close-modal" onclick="closeModal('adminModal')">×</button>
+            </div>
             <div class="form-group">
-                <label>آية العزاء أو كلمة تعزية</label>
-                <select id="defCondolenceSelect" onchange="toggleCustomField(this, 'defCustomCondolence', false)" style="margin-bottom: 8px;">
-                    <option value="طُوبَى لِلَّذِي تَخْتَارُهُ وَتُقَرِّبُهُ لِيَسْكُنَ فِي دِيَارِكَ. (مزمور 65: 4)">طُوبَى لِلَّذِي تَخْتَارُهُ وَتُقَرِّبُهُ لِيَسْكُنَ فِي دِيَارِكَ (مزمور 65: 4)</option>
-                    <option value="أَمَّا أَنَا فَسَأَرَاكُمْ أَيْضًا فَتَفْرَحُ قُلُوبُكُمْ، وَلاَ يَنْزِعُ أَحَدٌ فَرَحَكُمْ مِنْكُمْ. (يوحنا 16: 22)">سَأَرَاكُمْ أَيْضًا فَتَفْرَحُ قُلُوبُكُمْ، وَلاَ يَنْزِعُ أَحَدٌ فَرَحَكُمْ مِنْكُمْ (يوحنا 16: 22)</option>
-                    <option value="قَدْ جَاهَدْتُ الْجِهَادَ الْحَسَنَ، أَكْمَلْتُ السَّعْيَ، حَفِظْتُ الإِيمَانَ. (2 تيموثاوس 4: 7)">قَدْ جَاهَدْتُ الْجِهَادَ الْحَسَنَ، أَكْمَلْتُ السَّعْيَ، حَفِظْتُ الإِيمَانَ (2 تيموثاوس 4: 7)</option>
-                    <option value="لِي اشْتِهَاءٌ أَنْ أَنْطَلِقَ وَأَكُونَ مَعَ الْمَسِيحِ، ذَاكَ أَفْضَلُ جِدًّا. (فيلبي 1: 23)">لِي اشْتِهَاءٌ أَنْ أَنْطَلِقَ وَأَكُونَ مَعَ الْمَسِيحِ، ذَاكَ أَفْضَلُ جِدًّا (فيلبي 1: 23)</option>
-                    <option value="لِيُعْطِ الرَّبُّ نِيَاحًا لِنَفْسِهِ فِي فِرْدَوْسِ النَّعِيمِ، فِي أَحْضَانِ آبَائِنَا الْقِدِّيسِينَ إِبْرَاهِيمَ وَإِسْحَقَ وَيَعْقُوبَ.">نياحاً لنفسه في فردوس النعيم في أحضان آبائنا القديسين</option>
-                    <option value="custom">-- كتابة آية أو تعزية مخصصة --</option>
-                </select>
-                <textarea id="defCustomCondolence" placeholder="اكتب آية أو تعزية مسيحية من اختيارك..." rows="3" style="display: none;"></textarea>
+                <label>كلمة مرور الأدمن</label>
+                <input id="adminPasswordInput" onkeypress="if(event.key==='Enter') verifyAdmin()" placeholder="أدخل كلمة المرور" type="password" />
             </div>
-            <button class="submit-btn" type="submit"><i class="fa-solid fa-eye"></i> معاينة قبل النشر</button>
-        </form>
-
-        <div id="previewContainer" style="display: none;">
-            <div class="preview-notice">
-                هكذا ستظهر بطاقة الذكرى للجميع بعد موافقة الإدارة (صور الإثبات مخفية وتظهر للأدمن فقط):
-            </div>
-            <div id="previewCardWrapper"></div>
-            <div class="preview-actions">
-                <button class="btn-secondary-custom" onclick="backToForm()" type="button">
-                    <i class="fa-solid fa-pen"></i> تعديل البيانات
-                </button>
-                <button class="submit-btn" id="confirmSubmitBtn" onclick="confirmSubmitMemorial()" type="button">
-                    <i class="fa-solid fa-paper-plane"></i> تأكيد وإرسال للمراجعة
-                </button>
-            </div>
+            <button class="submit-btn" onclick="verifyAdmin()">دخول</button>
         </div>
     </div>
-</div>
 
-<!--نافذة رسالة التأكيد بعد إرسال الطلب-->
-<div class="modal-overlay" id="successModal">
-    <div class="modal-content success-modal-content">
-        <div class="success-modal-icon">🕊️</div>
-        <h3 class="success-modal-title">تعيش وتفتكر.. مع المسيح ذاك أفضل جداً</h3>
-        <div class="success-modal-text">
-            تم إرسال طلبك للإدارة وهو حالياً تحت المراجعة، برجاء التحلي بالصبر. ولو طالت مدة المراجعة يرجى الضغط على الترس (⚙️) في أعلى التطبيق ثم الضغط على <strong>تواصل</strong> وبعدها <strong>تواصل واتساب</strong>.
-            <br /><br />
-            يرجى عدم عمل أكثر من طلب واحد؛ قم بتقديمه مرة واحدة فقط، وعند عمل الطلب أكثر من مرة يتم الرفض تلقائياً.
-            <span class="success-modal-brand">(شكراً لاستخدامكم الخدمة المقدمة من تطبيق Orthodox The Way)</span>
-        </div>
-        <button class="submit-btn" onclick="closeModal('successModal')" type="button">حسناً موافق</button>
-    </div>
-</div>
-
-<!--نافذة تكبير الصورة أو صور الإثبات للأدمن-->
-<div class="modal-overlay" id="adminImgModal" onclick="closeOnOverlay(event, 'adminImgModal')">
-    <div class="modal-content" style="max-width: 540px; text-align: center;">
-        <div class="modal-header-custom">
-            <h3 id="adminImgModalTitle">معاينة الصورة</h3>
-            <button class="close-modal" onclick="closeModal('adminImgModal')">×</button>
-        </div>
-        <div class="admin-gallery-container" id="adminGalleryContainer"></div>
-    </div>
-</div>
-
-<!--نافذة تعديل وقص الصورة الكاملة-->
-<div class="modal-overlay" id="cropModal">
-    <div class="modal-content" style="max-width: 540px;">
-        <div class="modal-header-custom">
-            <h3><i class="fa-solid fa-sliders"></i> تعديل وقص الصورة</h3>
-            <button class="close-modal" onclick="cancelCrop()">×</button>
-        </div>
-
-        <div class="crop-container" id="cropContainerBox">
-            <img alt="صورة للتعديل" id="cropTargetImage" src="" />
-        </div>
-
-        <div class="crop-tools">
-            <button class="crop-tool-btn" onclick="cropperZoom(0.15)" title="تكبير" type="button"><i class="fa-solid fa-magnifying-glass-plus"></i></button>
-            <button class="crop-tool-btn" onclick="cropperZoom(-0.15)" title="تصغير" type="button"><i class="fa-solid fa-magnifying-glass-minus"></i></button>
-            <button class="crop-tool-btn" onclick="cropperRotate(-90)" title="تدوير يسار" type="button"><i class="fa-solid fa-rotate-left"></i></button>
-            <button class="crop-tool-btn" onclick="cropperRotate(90)" title="تدوير يمين" type="button"><i class="fa-solid fa-rotate-right"></i></button>
-            <button class="crop-tool-btn" onclick="cropperFlip('x')" title="قلب أفقي" type="button"><i class="fa-solid fa-left-right"></i></button>
-            <button class="crop-tool-btn" onclick="cropperFlip('y')" title="قلب رأسي" type="button"><i class="fa-solid fa-up-down"></i></button>
-            <button class="crop-tool-btn" onclick="resetImageEdits()" title="إعادة ضبط" type="button"><i class="fa-solid fa-arrows-rotate"></i></button>
-        </div>
-
-        <div class="filter-presets">
-            <button class="preset-btn active" onclick="applyPreset('normal', this)" type="button">أصلي</button>
-            <button class="preset-btn" onclick="applyPreset('bw', this)" type="button">أبيض وأسود</button>
-            <button class="preset-btn" onclick="applyPreset('warm', this)" type="button">دافئ كلاسيكي</button>
-            <button class="preset-btn" onclick="applyPreset('vivid', this)" type="button">إضاءة محسّنة</button>
-        </div>
-
-        <div class="editor-sliders">
-            <div class="slider-row">
-                <label>السطوع</label>
-                <input id="editBrightness" max="160" min="50" oninput="updateLiveFilters()" type="range" value="100" />
-                <span class="slider-val" id="valBrightness">100%</span>
-            </div>
-            <div class="slider-row">
-                <label>التباين</label>
-                <input id="editContrast" max="160" min="50" oninput="updateLiveFilters()" type="range" value="100" />
-                <span class="slider-val" id="valContrast">100%</span>
-            </div>
-            <div class="slider-row">
-                <label>التشبع</label>
-                <input id="editSaturate" max="200" min="0" oninput="updateLiveFilters()" type="range" value="100" />
-                <span class="slider-val" id="valSaturate">100%</span>
-            </div>
-        </div>
-
-        <div class="preview-actions" style="margin-top: 8px;">
-            <button class="btn-secondary-custom" onclick="cancelCrop()" type="button">إلغاء</button>
-            <button class="submit-btn" onclick="applyCrop()" type="button">
-                <i class="fa-solid fa-check"></i> اعتماد وحفظ التعديل
-            </button>
-        </div>
-    </div>
-</div>
-
-<!--نافذة تسجيل دخول الأدمن-->
-<div class="modal-overlay" id="adminModal" onclick="closeOnOverlay(event, 'adminModal')">
-    <div class="modal-content" style="max-width: 400px;">
-        <div class="modal-header-custom">
-            <h3>تسجيل الدخول للإدارة</h3>
-            <button class="close-modal" onclick="closeModal('adminModal')">×</button>
-        </div>
-        <div class="form-group">
-            <label>كلمة مرور الأدمن</label>
-            <input id="adminPasswordInput" onkeypress="if(event.key==='Enter') verifyAdmin()" placeholder="أدخل كلمة المرور" type="password" />
-        </div>
-        <button class="submit-btn" onclick="verifyAdmin()">دخول</button>
-    </div>
-</div>
-
-<div class="toast" id="toast"></div>
+    <div class="toast" id="toast"></div>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.js"></script>
 
 <script>
-    const FIREBASE_DB_URL = "https://memor-f7bd2-default-rtdb.firebaseio.com"; 
-    const ADMIN_PASS = "015015"; 
+    const FIREBASE_DB_URL = "https://memor-f7bd2-default-rtdb.firebaseio.com";
+    const ADMIN_PASS = "015015";
     const MAX_PROOF_IMAGES = 5;
 
     let uploadedImageBase64 = "";
@@ -1229,12 +1298,12 @@
 
     function openModal(modalId) {
         document.getElementById(modalId).style.display = 'flex';
-        if(modalId === 'addModal') {
+        if (modalId === 'addModal') {
             backToForm();
             const now = new Date();
             now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
             if (!document.getElementById('defTime').value) {
-                document.getElementById('defTime').value = now.toISOString().slice(0,16);
+                document.getElementById('defTime').value = now.toISOString().slice(0, 16);
             }
         }
     }
@@ -1570,7 +1639,7 @@
 
     function verifyAdmin() {
         const passInput = document.getElementById('adminPasswordInput');
-        if(passInput.value === ADMIN_PASS) {
+        if (passInput.value === ADMIN_PASS) {
             closeModal('adminModal');
             passInput.value = '';
             document.getElementById('adminSection').style.display = 'block';
@@ -1636,6 +1705,11 @@
                 <div class="telegram-names">${namesCombined}</div>
             </div>` : '';
 
+        const isFemale = isFemaleItem(item);
+        const appCondolenceMsg = isFemale
+            ? `يتقدم تطبيق <span class="app-brand-name">Orthodox The Way</span> بخالص التعازي لأهلنا والأسرة الكريمة، طالبين من الرب نياحاً لروحها الطاهرة وعزاءً سمائياً لقلوب محبيها.`
+            : `يتقدم تطبيق <span class="app-brand-name">Orthodox The Way</span> بخالص التعازي لأهلنا والأسرة الكريمة، طالبين من الرب نياحاً لروحه الطاهرة وعزاءً سمائياً لقلوب محبيه.`;
+
         return `
             <div>
                 ${imageHTML}
@@ -1650,11 +1724,19 @@
                 <div class="condolence-text">"${item.condolence}"</div>
                 ${telegramHTML}
             </div>
+            <div class="app-condolence-footer">
+                <span class="cross-divider">✝</span> ${appCondolenceMsg}
+            </div>
         `;
     }
 
     function showPreview(e) {
         e.preventDefault();
+
+        if (!document.getElementById('agreePolicies').checked) {
+            showToast("يرجى الموافقة على سياسات وقوانين التطبيق أولاً.");
+            return;
+        }
 
         if (uploadedProofImages.length === 0) {
             showToast("يرجى إرفاق صورة واحدة على الأقل لإثبات حالة الوفاة.");
@@ -1739,7 +1821,7 @@
         const activeAdminList = document.getElementById('activeAdminList');
         const liturgyPhraseEl = document.getElementById('liturgyPhrase');
         const liturgyNamesEl = document.getElementById('liturgyNames');
-        
+
         grid.innerHTML = '';
         pendingList.innerHTML = '';
         activeAdminList.innerHTML = '';
@@ -1869,7 +1951,7 @@
     }
 
     async function unpublishMemorial(key) {
-        if(confirm("هل تريد إلغاء نشر هذا الموعد؟")) {
+        if (confirm("هل تريد إلغاء نشر هذا الموعد؟")) {
             const data = await fetchAllData();
             if (data[key]) {
                 data[key].status = 'pending';
@@ -1881,7 +1963,7 @@
     }
 
     async function rejectMemorial(key) {
-        if(confirm("هل أنت متأكد من حذف هذا الطلب نهائياً؟")) {
+        if (confirm("هل أنت متأكد من حذف هذا الطلب نهائياً؟")) {
             await deleteRecord(key);
             loadData();
             showToast("تم حذف الطلب.");
