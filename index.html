@@ -7,6 +7,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.css" />
+
     <style>
         :root {
             --bg-color: #0b1120;
@@ -24,6 +25,7 @@
             margin: 0;
             padding: 0;
             background-color: var(--bg-color);
+            font-family: 'Cairo', sans-serif;
         }
 
         .memorial-wrapper * {
@@ -39,6 +41,7 @@
             min-height: 100vh;
             padding: 12px;
             line-height: 1.6;
+            border-radius: 16px;
             direction: rtl;
             text-align: right;
             width: 100%;
@@ -433,6 +436,47 @@
             border-color: var(--accent-gold);
         }
 
+        /* رسالة الخصوصية فوق خانة إثبات الوفاة */
+        .admin-only-notice {
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            border-right: 4px solid var(--accent-gold);
+            color: #fef3c7;
+            padding: 11px 13px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            line-height: 1.65;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+        }
+        .admin-only-notice i {
+            color: var(--accent-gold);
+            margin-top: 4px;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+
+        /* تنسيق نافذة الخدمة المجانية والتقدمة */
+        .free-service-box {
+            background: rgba(212, 175, 55, 0.08);
+            border: 1px dashed rgba(212, 175, 55, 0.5);
+            border-radius: 12px;
+            padding: 14px;
+            margin: 14px 0 18px;
+            font-size: 0.9rem;
+            color: #f1f5f9;
+            line-height: 1.85;
+        }
+        .free-verse {
+            font-family: 'Amiri', serif !important;
+            color: var(--accent-gold);
+            font-size: 1.15rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+
         .upload-box {
             border: 2px dashed var(--border-color);
             border-radius: 10px;
@@ -636,18 +680,23 @@
             flex-shrink: 0;
         }
 
-        .admin-btns { display: flex; gap: 10px; }
-        .btn-approve, .btn-reject {
+        .admin-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+        .btn-approve, .btn-reject, .btn-proof {
             color: white;
             border: none;
             padding: 8px 14px;
             border-radius: 6px;
             cursor: pointer;
             font-weight: 600;
-            font-size: 0.88rem;
+            font-size: 0.85rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
         }
         .btn-approve { background: var(--success); }
         .btn-reject { background: var(--danger); }
+        .btn-proof { background: #2563eb; }
+        .btn-proof:hover { background: #1d4ed8; }
 
         .empty-state {
             text-align: center;
@@ -735,7 +784,8 @@
             <input type="text" id="searchInput" placeholder="ابحث بالاسم، المحافظة، الكنيسة، أو الدولة..." onkeyup="filterMemorials()" />
             <i class="fa-solid fa-magnifying-glass"></i>
         </div>
-        <button class="btn-primary-custom" onclick="openModal('addModal')">
+        <!-- يفتح أولاً رسالة الخدمة المجانية والتقدمة الاختيارية -->
+        <button class="btn-primary-custom" onclick="openModal('freeServiceModal')">
             <i class="fa-solid fa-plus-circle"></i> إضافة ميعاد ذكرى
         </button>
     </div>
@@ -766,6 +816,28 @@
 
         <h3 style="color: #cbd5e1; margin-bottom: 12px; font-size: 1.05rem;">المنشورات الحالية:</h3>
         <div id="activeAdminList"></div>
+    </div>
+</div>
+
+<!-- نافذة توضيح أن الخدمة مجانية والتقدمة اختيارية -->
+<div id="freeServiceModal" class="modal-overlay" onclick="closeOnOverlay(event, 'freeServiceModal')">
+    <div class="modal-content success-modal-content">
+        <div class="success-modal-icon">✝️</div>
+        <h3 class="success-modal-title">هذه الخدمة مجانية بالكامل</h3>
+        <span class="free-verse">"مَجَّانًا أَخَذْتُمْ، مَجَّانًا أَعْطُوا." (متى 10: 8)</span>
+        <div class="free-service-box">
+            نود أن نوضح لكم أن خدمة نشر مواعيد قداسات الأربعين والذكريات السنوية <strong>مجانية بالكامل</strong> دون أي رسوم، وهي مقدمة من تطبيق <strong>Orthodox The Way</strong> لمشاركة أحبائكم في الصلاة.
+            <br /><br />
+            وإذا كنت ترغب من محبتك في تقديم <strong>تقدمة أو دعم اختياري</strong> للمساهمة في استمرار الخدمة وتطويرها، يمكنك التواصل معنا من خلال أيقونة الترس (⚙️) في أعلى التطبيق ثم اختيار <strong>تواصل</strong>.
+            <br />
+            <span style="color: var(--accent-gold); font-weight: 700;">يمكنك المتابعة وإضافة الذكرى الآن مجاناً وبكل محبة.</span>
+        </div>
+        <div class="preview-actions" style="margin-top: 10px;">
+            <button type="button" class="btn-secondary-custom" onclick="closeModal('freeServiceModal')">إلغاء</button>
+            <button type="button" class="submit-btn" onclick="proceedToAddForm()">
+                <i class="fa-solid fa-arrow-left"></i> متابعة لإضافة الذكرى
+            </button>
+        </div>
     </div>
 </div>
 
@@ -879,6 +951,28 @@
                 </div>
             </div>
 
+            <!-- قسم إثبات حالة الوفاة (للأدمن فقط) -->
+            <div class="form-group">
+                <label>إثبات حالة الوفاة (شهادة الوفاة أو صورة بوست/نعى) <span style="color: var(--danger);">*</span></label>
+                <div class="admin-only-notice">
+                    <i class="fa-solid fa-lock"></i>
+                    <div>
+                        <strong>ملاحظة هامة للخصوصية:</strong> هذه الخانة مخصصة للظهور للأدمن فقط للمراجعة والتوثيق، ولا تقلق لن تظهر للجميع نهائياً.
+                    </div>
+                </div>
+                <div class="upload-box">
+                    <label for="defProofFile" class="upload-label">
+                        <i class="fa-solid fa-file-shield"></i>
+                        <span id="proofLabelText">اضغط هنا لرفع شهادة الوفاة أو صورة بوست الإثبات</span>
+                    </label>
+                    <input type="file" id="defProofFile" accept="image/*" onchange="handleProofUpload(event)" />
+                    <div id="proofPreviewWrapper" class="image-preview-wrapper">
+                        <img id="proofPreview" src="" alt="معاينة الإثبات" />
+                        <button type="button" class="remove-img-btn" onclick="clearProofImage()" title="إزالة الإثبات">&times;</button>
+                    </div>
+                </div>
+            </div>
+
             <div class="form-group">
                 <label>آية العزاء أو كلمة تعزية</label>
                 <select id="defCondolenceSelect" onchange="toggleCustomField(this, 'defCustomCondolence', false)" style="margin-bottom: 8px;">
@@ -896,7 +990,7 @@
 
         <div id="previewContainer" style="display: none;">
             <div class="preview-notice">
-                هكذا ستظهر بطاقة الذكرى للجميع بعد موافقة الإدارة:
+                هكذا ستظهر بطاقة الذكرى للجميع بعد موافقة الإدارة (صورة الإثبات مخفية وتظهر للأدمن فقط):
             </div>
             <div id="previewCardWrapper"></div>
             <div class="preview-actions">
@@ -926,14 +1020,14 @@
     </div>
 </div>
 
-<!-- نافذة تكبير الصورة للأدمن -->
+<!-- نافذة تكبير الصورة أو الإثبات للأدمن -->
 <div id="adminImgModal" class="modal-overlay" onclick="closeOnOverlay(event, 'adminImgModal')">
-    <div class="modal-content" style="max-width: 440px; text-align: center;">
+    <div class="modal-content" style="max-width: 520px; text-align: center;">
         <div class="modal-header-custom">
-            <h3>معاينة صورة المنتقل</h3>
+            <h3 id="adminImgModalTitle">معاينة الصورة</h3>
             <button class="close-modal" onclick="closeModal('adminImgModal')">&times;</button>
         </div>
-        <img id="adminFullImg" src="" alt="صورة المنتقل" style="width: 100%; border-radius: 12px; border: 1px solid var(--accent-gold);" />
+        <img id="adminFullImg" src="" alt="معاينة" style="width: 100%; border-radius: 12px; border: 1px solid var(--accent-gold);" />
     </div>
 </div>
 
@@ -994,15 +1088,22 @@
     const FIREBASE_DB_URL = "https://memor-f7bd2-default-rtdb.firebaseio.com"; 
     const ADMIN_PASS = "015015"; 
     let uploadedImageBase64 = "";
+    let uploadedProofBase64 = "";
     let originalImageDataUrl = "";
     let cropperInstance = null;
     let pendingPreviewRecord = null;
+    let cachedData = {};
 
     function showToast(msg) {
         const toast = document.getElementById('toast');
         toast.textContent = msg;
         toast.classList.add('show');
         setTimeout(() => toast.classList.remove('show'), 3500);
+    }
+
+    function proceedToAddForm() {
+        closeModal('freeServiceModal');
+        openModal('addModal');
     }
 
     function openModal(modalId) {
@@ -1026,9 +1127,18 @@
         if (e.target.id === modalId) closeModal(modalId);
     }
 
-    function openAdminImagePreview(src) {
+    function openAdminImagePreview(src, titleText = "معاينة صورة المنتقل") {
+        document.getElementById('adminImgModalTitle').textContent = titleText;
         document.getElementById('adminFullImg').src = src;
         openModal('adminImgModal');
+    }
+
+    function viewProofByKey(key) {
+        if (cachedData[key] && cachedData[key].proofImage) {
+            openAdminImagePreview(cachedData[key].proofImage, "إثبات حالة الوفاة (للأدمن فقط)");
+        } else {
+            showToast("لا يوجد إثبات مرفق لهذا الطلب.");
+        }
     }
 
     function handleTitleChange(select) {
@@ -1069,6 +1179,49 @@
             openCropModal(originalImageDataUrl);
         };
         reader.readAsDataURL(file);
+    }
+
+    function handleProofUpload(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            const img = new Image();
+            img.onload = function() {
+                const maxDim = 900;
+                let w = img.width;
+                let h = img.height;
+                if (w > maxDim || h > maxDim) {
+                    if (w > h) {
+                        h = Math.round((h * maxDim) / w);
+                        w = maxDim;
+                    } else {
+                        w = Math.round((w * maxDim) / h);
+                        h = maxDim;
+                    }
+                }
+                const canvas = document.createElement('canvas');
+                canvas.width = w;
+                canvas.height = h;
+                const ctx = canvas.getContext('2d');
+                ctx.drawImage(img, 0, 0, w, h);
+                uploadedProofBase64 = canvas.toDataURL('image/jpeg', 0.75);
+
+                document.getElementById('proofPreview').src = uploadedProofBase64;
+                document.getElementById('proofPreviewWrapper').style.display = 'block';
+                document.getElementById('proofLabelText').textContent = "تم إرفاق الإثبات بنجاح (اضغط لتغيير الصورة)";
+            };
+            img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+    }
+
+    function clearProofImage() {
+        uploadedProofBase64 = "";
+        document.getElementById('defProofFile').value = "";
+        document.getElementById('proofPreview').src = "";
+        document.getElementById('proofPreviewWrapper').style.display = 'none';
+        document.getElementById('proofLabelText').textContent = "اضغط هنا لرفع شهادة الوفاة أو صورة بوست الإثبات";
     }
 
     function openCropModalWithOriginal() {
@@ -1231,6 +1384,11 @@
     function showPreview(e) {
         e.preventDefault();
 
+        if (!uploadedProofBase64) {
+            showToast("يرجى إرفاق إثبات حالة الوفاة (شهادة الوفاة أو صورة بوست) أولاً.");
+            return;
+        }
+
         let titleVal = document.getElementById('defTitleSelect').value;
         if (titleVal === 'custom') titleVal = document.getElementById('defCustomTitle').value;
 
@@ -1254,6 +1412,7 @@
             address: document.getElementById('defAddress').value.trim(),
             time: document.getElementById('defTime').value,
             image: uploadedImageBase64,
+            proofImage: uploadedProofBase64,
             condolence: condolenceVal,
             telegram1: document.getElementById('telegramName1').value.trim(),
             telegram2: document.getElementById('telegramName2').value.trim(),
@@ -1289,6 +1448,7 @@
         pendingPreviewRecord = null;
         document.getElementById('memorialForm').reset();
         clearUploadedImage();
+        clearProofImage();
         document.getElementById('defCustomTitle').style.display = 'none';
         document.getElementById('defCustomGov').style.display = 'none';
         document.getElementById('defCustomCondolence').style.display = 'none';
@@ -1301,6 +1461,7 @@
 
     async function loadData() {
         const data = await fetchAllData();
+        cachedData = data;
         const grid = document.getElementById('memorialGrid');
         const pendingList = document.getElementById('pendingList');
         const activeAdminList = document.getElementById('activeAdminList');
@@ -1343,6 +1504,9 @@
             });
 
             const namesCombined = [item.telegram1, item.telegram2].filter(Boolean).join(' و ');
+            const proofBtnHTML = item.proofImage
+                ? `<button class="btn-proof" onclick="viewProofByKey('${key}')"><i class="fa-solid fa-file-shield"></i> عرض الإثبات</button>`
+                : '';
 
             if (item.status === 'approved') {
                 hasApproved = true;
@@ -1355,7 +1519,7 @@
                 grid.appendChild(card);
 
                 hasActiveAdmin = true;
-                const adminThumbHTML = item.image ? `<img src="${item.image}" class="admin-thumb" alt="صورة" onclick="openAdminImagePreview(this.src)" title="اضغط للتكبير" />` : '';
+                const adminThumbHTML = item.image ? `<img src="${item.image}" class="admin-thumb" alt="صورة" onclick="openAdminImagePreview(this.src, 'معاينة صورة المنتقل')" title="اضغط للتكبير" />` : '';
                 const adminDiv = document.createElement('div');
                 adminDiv.className = 'approved-admin-card';
                 adminDiv.innerHTML = `
@@ -1367,6 +1531,7 @@
                         </div>
                     </div>
                     <div class="admin-btns">
+                        ${proofBtnHTML}
                         <button class="btn-reject" onclick="unpublishMemorial('${key}')"><i class="fa-solid fa-eye-slash"></i> إلغاء النشر</button>
                     </div>
                 `;
@@ -1375,7 +1540,7 @@
 
             if (item.status === 'pending') {
                 hasPending = true;
-                const pendingThumbHTML = item.image ? `<img src="${item.image}" class="admin-thumb" alt="صورة" onclick="openAdminImagePreview(this.src)" title="اضغط لتكبير الصورة" />` : '';
+                const pendingThumbHTML = item.image ? `<img src="${item.image}" class="admin-thumb" alt="صورة" onclick="openAdminImagePreview(this.src, 'معاينة صورة المنتقل')" title="اضغط لتكبير الصورة" />` : '';
                 const div = document.createElement('div');
                 div.className = 'pending-card';
                 div.innerHTML = `
@@ -1388,6 +1553,7 @@
                         </div>
                     </div>
                     <div class="admin-btns">
+                        ${proofBtnHTML}
                         <button class="btn-approve" onclick="approveMemorial('${key}')"><i class="fa-solid fa-check"></i> موافقة</button>
                         <button class="btn-reject" onclick="rejectMemorial('${key}')"><i class="fa-solid fa-xmark"></i> رفض</button>
                     </div>
